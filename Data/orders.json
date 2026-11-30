@@ -1,0 +1,50 @@
+[
+    {
+        "order_id": 1,
+        "username": "j.m",
+        "customer_name": "Jimin",
+        "phone": "1234556777",
+        "address": "house 3 haha",
+        "date": "2026-11-29 14:42:15",
+        "items": [
+            {
+                "product_id": 1,
+                "name": "Wireless Bluetooth Headphones",
+                "quantity": 1,
+                "unit_price": 5499,
+                "line_total": 5499
+            }
+        ],
+        "subtotal": 5499,
+        "discount_code": "",
+        "discount_percent": 0,
+        "discount_amount": 0.0,
+        "delivery_fee": 200,
+        "total": 5699.0,
+        "status": "Processing"
+    },
+    {
+        "order_id": 2,
+        "username": "j.m",
+        "customer_name": "Jimin",
+        "phone": "1234556777",
+        "address": "house 3 haha",
+        "date": "2026-11-29 16:38:49",
+        "items": [
+            {
+                "product_id": 55,
+                "name": "Sports Water Bottle",
+                "quantity": 1,
+                "unit_price": 899,
+                "line_total": 899
+            }
+        ],
+        "subtotal": 899,
+        "discount_code": "",
+        "discount_percent": 0,
+        "discount_amount": 0.0,
+        "delivery_fee": 200,
+        "total": 1099.0,
+        "status": "Processing"
+    }
+]
