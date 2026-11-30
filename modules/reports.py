@@ -6,14 +6,14 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 
 FIG_SIZE = (6.4, 3.7)
-PALETTES = {
-    "light": {"accent": "#4f46e5", "soft": "#e0e3ff", "ink": "#334155", "grid": "#e8eaf2", "axis": "#d5d9e6"},
-    "dark": {"accent": "#818cf8", "soft": "#2b2f5c", "ink": "#c3c9da", "grid": "#272c3d", "axis": "#3a4058"},
+PALETTE = {
+    "accent": "#9a8c98", "orange": "#8d5524", "soft": "#c9ada7",
+    "ink": "#2b2d42", "grid": "#9a8c98", "axis": "#9a8c98",
 }
 
 
 def _style(ax, pal):
-    """Transparent, theme-aware chart so it blends into the card in light and dark mode."""
+    """Render a transparent chart that matches the CHASE IT palette."""
     ax.set_facecolor("none")
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
@@ -45,8 +45,8 @@ def orders_dataframe(orders):
     return pd.DataFrame(rows)
 
 
-def sales_by_day_chart(orders, theme="light"):
-    pal = PALETTES.get(theme, PALETTES["light"])
+def sales_by_day_chart(orders):
+    pal = PALETTE
     df = orders_dataframe(orders)
     if df.empty:
         return None
@@ -57,7 +57,8 @@ def sales_by_day_chart(orders, theme="light"):
     daily = df.groupby(df["Date"].dt.date)["Total"].sum()
     labels = [d.strftime("%d %b") for d in daily.index]
     fig, ax = _figure()
-    ax.plot(labels, daily.values, color=pal["accent"], marker="o", linewidth=2.2, markersize=7)
+    ax.plot(labels, daily.values, color=pal["accent"], marker="o", markerfacecolor=pal["orange"],
+            markeredgecolor=pal["ink"], linewidth=2.2, markersize=7)
     ax.fill_between(labels, daily.values, color=pal["soft"], alpha=0.6)
     ax.set_ylabel("Sales (PKR)")
     ax.set_ylim(bottom=0)
@@ -67,8 +68,8 @@ def sales_by_day_chart(orders, theme="light"):
     return fig
 
 
-def top_products_chart(orders, theme="light"):
-    pal = PALETTES.get(theme, PALETTES["light"])
+def top_products_chart(orders):
+    pal = PALETTE
     counts = {}
     for order in orders:
         for item in order.get("items", []):
@@ -78,7 +79,7 @@ def top_products_chart(orders, theme="light"):
     top = pd.Series(counts).sort_values(ascending=False).head(5).sort_values()
     fig, ax = _figure()
     labels = [name if len(name) <= 24 else name[:23] + "…" for name in top.index]
-    ax.barh(labels, top.values, color=pal["accent"], height=0.55)
+    ax.barh(labels, top.values, color=pal["orange"], height=0.55)
     ax.set_xlabel("Quantity sold")
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     _style(ax, pal)

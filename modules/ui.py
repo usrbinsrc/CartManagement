@@ -1,7 +1,5 @@
-"""Shared look-and-feel: light/dark themes, stylesheet and small visual components."""
+"""Shared CHASE IT visual style and reusable UI components."""
 import html
-import base64
-import mimetypes
 from pathlib import Path
 
 import streamlit as st
@@ -10,38 +8,20 @@ from modules.auth import avatar_data_uri
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# ---------------------------------------------------------------- themes
-THEMES = {
-    "light": {
-        "bg": "#f5f6fa", "surface": "#ffffff", "field": "#ffffff", "line": "#e4e7ef",
-        "ink": "#0f172a", "ink2": "#334155", "muted": "#64748b",
-        "accent": "#4f46e5", "accent_h": "#4338ca", "soft": "#eef0ff", "accent_ink": "#4338ca",
-        "shadow": "0 1px 2px rgba(16,24,40,.05), 0 6px 18px rgba(16,24,40,.04)",
-        "hero": "linear-gradient(115deg,#1e1b4b 0%,#3730a3 55%,#6366f1 100%)",
-        "warn_bg": "#fff4df", "warn_ink": "#9a6410", "out_bg": "#fde8e6", "out_ink": "#b0382c",
-        "info_bg": "#e6edf9", "info_ink": "#355a94", "ship_bg": "#e0f2f4", "ship_ink": "#1d6a73",
-        "star": "#f59e0b",
-    },
-    "dark": {
-        "bg": "#0c0e16", "surface": "#141722", "field": "#1a1e2c", "line": "#272c3d",
-        "ink": "#eef0f7", "ink2": "#c3c9da", "muted": "#939bb0",
-        "accent": "#6366f1", "accent_h": "#7c7ff5", "soft": "#1e2240", "accent_ink": "#a5b4fc",
-        "shadow": "0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.25)",
-        "hero": "linear-gradient(115deg,#12142b 0%,#262a6b 55%,#4547b8 100%)",
-        "warn_bg": "#3a2d12", "warn_ink": "#f2c46b", "out_bg": "#3d1f1e", "out_ink": "#f0a39b",
-        "info_bg": "#1b2a42", "info_ink": "#9bbcf0", "ship_bg": "#12303a", "ship_ink": "#7fd0d9",
-        "star": "#fbbf24",
-    },
+# ---------------------------------------------------------------- theme
+THEME = {
+    "bg": "#ffffff", "surface": "#ffffff", "field": "#ffffff", "line": "#9a8c98",
+    "ink": "#2b2d42", "ink2": "#2b2d42", "muted": "#2b2d42",
+    "accent": "#8d5524", "accent_h": "#c9ada7", "soft": "#c9ada7", "accent_ink": "#2b2d42",
+    "shadow": "0 1px 3px rgba(43,45,66,.10)",
+    "hero": "#2b2d42",
+    "warn_bg": "#c9ada7", "warn_ink": "#2b2d42", "out_bg": "#2b2d42", "out_ink": "#ffffff",
+    "info_bg": "#c9ada7", "info_ink": "#2b2d42", "ship_bg": "#c9ada7", "ship_ink": "#2b2d42",
+    "star": "#8d5524", "accent_text": "#ffffff", "orange": "#8d5524",
 }
 
 
-def current_theme():
-    return st.session_state.get("theme", "light")
-
-
 STATIC_CSS = r"""
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
-
 /* ---------- base ---------- */
 html, body, .stApp, button, input, textarea, select { font-family:'Inter',sans-serif; }
 [data-testid="stIconMaterial"], .material-symbols-rounded { font-family:'Material Symbols Rounded' !important; }
@@ -75,11 +55,26 @@ a { color:var(--accent_ink); }
   font-size:.88rem; transition:all .15s ease; background:var(--surface); color:var(--ink); }
 .stButton>button p, .stDownloadButton>button p, .stFormSubmitButton>button p { color:inherit !important; white-space:normal; line-height:1.25; }
 .stButton>button:hover, .stDownloadButton>button:hover { border-color:var(--accent); color:var(--accent_ink); background:var(--soft); }
-.stButton>button[kind="primary"], .stFormSubmitButton>button, .stDownloadButton>button[kind="primary"] { background:var(--accent); border-color:var(--accent); color:#fff; }
-.stButton>button[kind="primary"] p, .stFormSubmitButton>button p, .stDownloadButton>button[kind="primary"] p { color:#fff !important; }
-.stButton>button[kind="primary"]:hover, .stFormSubmitButton>button:hover, .stDownloadButton>button[kind="primary"]:hover { background:var(--accent_h); border-color:var(--accent_h); color:#fff; }
+.stButton>button[kind="primary"], .stFormSubmitButton>button, .stDownloadButton>button[kind="primary"] {
+  background:var(--accent) !important; border-color:var(--accent) !important;
+  color:var(--accent_text) !important; box-shadow:inset 4px 0 0 var(--orange);
+}
+.stButton>button[kind="primary"] *, .stFormSubmitButton>button *, .stDownloadButton>button[kind="primary"] * {
+  color:var(--accent_text) !important; fill:currentColor;
+}
+.stButton>button[kind="primary"]:hover, .stFormSubmitButton>button:hover, .stDownloadButton>button[kind="primary"]:hover {
+  background:var(--accent_h) !important; border-color:var(--accent_h) !important; color:var(--accent_ink) !important;
+}
+.stButton>button[kind="primary"]:hover *, .stFormSubmitButton>button:hover *, .stDownloadButton>button[kind="primary"]:hover * {
+  color:var(--accent_ink) !important;
+}
+.stButton button svg, .stFormSubmitButton button svg, .stDownloadButton button svg { color:currentColor; fill:currentColor; }
 .stTextInput input, .stNumberInput input, .stTextArea textarea { background:var(--field) !important; color:var(--ink) !important; border-radius:10px; }
 [data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="textarea"] { background:var(--field) !important; border-color:var(--line) !important; border-radius:10px !important; }
+[data-baseweb="input"]:focus-within, [data-baseweb="base-input"]:focus-within,
+[data-baseweb="textarea"]:focus-within, [data-baseweb="select"]:focus-within {
+  border-color:var(--accent) !important; box-shadow:0 0 0 1px var(--accent) !important;
+}
 [data-baseweb="select"] > div { background:var(--field) !important; border-color:var(--line) !important; border-radius:10px !important; }
 [data-baseweb="select"] *, [data-baseweb="select"] svg { color:var(--ink) !important; }
 ::placeholder { color:var(--muted) !important; opacity:.85 !important; }
@@ -125,7 +120,7 @@ button[data-testid="stBaseButton-pills"]:hover, [data-testid="stFileUploader"] b
 button[data-testid="stBaseButton-pillsActive"] { background:var(--soft) !important; border:1px solid var(--accent) !important; }
 button[data-testid="stBaseButton-pillsActive"] * { color:var(--accent_ink) !important; }
 [data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] { background:transparent !important; border-color:transparent !important; }
-[data-testid="stSidebar"] .st-key-logout_btn button[data-testid="stBaseButton-secondary"], [data-testid="stSidebar"] .st-key-theme_side button[data-testid="stBaseButton-secondary"] { border-color:var(--line) !important; }
+[data-testid="stSidebar"] .st-key-logout_btn button[data-testid="stBaseButton-secondary"] { border-color:var(--line) !important; }
 [data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"]:hover { background:var(--soft) !important; }
 [data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] { background:var(--soft) !important; border-color:transparent !important; }
 [data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] * { color:var(--accent_ink) !important; }
@@ -137,10 +132,10 @@ button[data-testid="stBaseButton-pillsActive"] * { color:var(--accent_ink) !impo
   background:var(--surface) !important; border:1px solid var(--line) !important;
   border-radius:12px !important; filter:none !important; }
 [data-testid="stAlert"] *, [data-testid="stAlertContainer"] * { color:var(--ink) !important; }
-[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) { border-left:4px solid #6366f1 !important; }
-[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) { border-left:4px solid #22c55e !important; }
-[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) { border-left:4px solid #f59e0b !important; }
-[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) { border-left:4px solid #ef4444 !important; }
+[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) { border-left:4px solid var(--accent) !important; }
+[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) { border-left:4px solid var(--accent) !important; }
+[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) { border-left:4px solid var(--star) !important; }
+[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) { border-left:4px solid var(--out_ink) !important; }
 
 /* ---------- category pills (Shop page) ---------- */
 [data-testid="stButtonGroup"] button, button[kind="pills"], button[data-testid="stBaseButton-pills"] {
@@ -169,28 +164,17 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 [data-testid="stSidebar"] .stButton>button:hover { background:var(--soft); color:var(--accent_ink); }
 [data-testid="stSidebar"] .stButton>button[kind="primary"] { background:var(--soft); color:var(--accent_ink); font-weight:700; }
 [data-testid="stSidebar"] .stButton>button[kind="primary"] p { color:var(--accent_ink) !important; }
-[data-testid="stSidebar"] .st-key-logout_btn button, [data-testid="stSidebar"] .st-key-theme_side button { border:1px solid var(--line); justify-content:center; }
-[data-testid="stSidebar"] .st-key-logout_btn button > div, [data-testid="stSidebar"] .st-key-theme_side button > div { justify-content:center; }
+[data-testid="stSidebar"] .st-key-logout_btn button { border:1px solid var(--line); justify-content:center; }
+[data-testid="stSidebar"] .st-key-logout_btn button > div { justify-content:center; }
 .brand { display:flex; align-items:center; gap:10px; font:800 1.45rem 'Plus Jakarta Sans',sans-serif; color:var(--ink); letter-spacing:-.04em; }
-.brand .logo { width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#4f46e5,#8b5cf6); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
-.brand img.logo { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; flex: none;
-}
-.brand-sub { font-size:.64rem; letter-spacing:.18em; color:var(--muted); font-weight:700; margin:4px 0 0 44px; }
+.brand-sub { font-size:.64rem; letter-spacing:.14em; color:var(--muted); font-weight:650; margin:4px 0 0; }
 .user-chip { display:flex; align-items:center; gap:11px; padding:11px 12px; border:1px solid var(--line); border-radius:13px; background:var(--bg); margin:14px 0 10px; }
 .avatar, .avatar-img { border-radius:50%; flex:none; }
-.avatar { background:linear-gradient(135deg,#4f46e5,#8b5cf6); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; }
+.avatar { background:var(--accent); color:var(--accent_text); display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; }
 .avatar-img { object-fit:cover; display:block; border:2px solid var(--line); }
 .user-name { font-weight:700; font-size:.9rem; line-height:1.2; color:var(--ink); }
 .user-role { font-size:.74rem; color:var(--muted); }
 .nav-label { font-size:.66rem; letter-spacing:.14em; font-weight:700; color:var(--muted); margin:16px 0 8px 4px; line-height:1; }
-
-/* ---------- top bar (never wraps, so menu / cart / theme stay reachable on phones) ---------- */
-.stApp [class*="st-key-topbar"] [data-testid="stHorizontalBlock"] { display:flex !important; flex-wrap:nowrap !important; gap:.55rem !important; align-items:center; }
-.stApp [class*="st-key-topbar"] [data-testid="stColumn"] { min-width:0 !important; width:auto !important; flex:1 1 0 !important; }
-.stApp [class*="st-key-topbar"] [data-testid="stColumn"].tb-fixed, .stApp [class*="st-key-topbar"] [data-testid="stColumn"]:not(:nth-child(2)) { flex:0 0 auto !important; }
-.st-key-shop_search input { min-height:2.75rem; }
-.st-key-hdr_cart button, .st-key-hdr_menu button, .st-key-theme_top button { min-height:2.75rem; }
-.st-key-hdr_menu button, .st-key-theme_top button { min-width:2.75rem; }
 
 /* ---------- page header ---------- */
 .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:.68rem; font-weight:700; color:var(--accent_ink); margin-bottom:9px; }
@@ -200,16 +184,17 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 .section-head h2 { margin:24px 0 8px; }
 
 /* ---------- hero ---------- */
-.stApp .hero { background:var(--hero); color:#fff; padding:38px 40px; border-radius:20px; margin:6px 0 14px; }
-.stApp .hero h1 { color:#fff !important; font-size:2.3rem !important; margin:0 0 8px 0; }
-.stApp .hero p { color:#dfe2ff; font-size:1rem; margin:0; }
-.stApp .hero .eyebrow { color:#c7cbff; }
+.stApp .hero { background:var(--hero); color:var(--ink); padding:38px 40px; border-radius:12px; margin:6px 0 14px; border:1px solid var(--line); }
+.stApp .hero h1 { color:var(--ink) !important; font-size:2.3rem !important; margin:0 0 8px 0; }
+.stApp .hero p { color:var(--muted); font-size:1rem; margin:0; }
+.stApp .hero .eyebrow { color:var(--accent_ink); }
 
 /* ---------- product grid: wraps by available width, so text is never squeezed ---------- */
 .stApp [class*="st-key-pgrid_"] [data-testid="stHorizontalBlock"] { display:grid !important; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem !important; }
 .stApp [class*="st-key-pgrid_"] [data-testid="stColumn"] { width:auto !important; min-width:0 !important; flex:none !important; }
+.stApp [class*="st-key-pgrid_"] [class*="st-key-card_"] { min-height:520px; display:flex; flex-direction:column; }
 .product-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1rem; line-height:1.35; min-height:2.7rem; margin-top:8px; color:var(--ink); overflow-wrap:anywhere; }
-.product-price { font-size:1.08rem; font-weight:750; color:var(--ink); margin:.2rem 0 .35rem; }
+.product-price { font-size:1.08rem; font-weight:750; color:var(--ink); border-left:3px solid var(--orange); padding-left:.45rem; margin:.2rem 0 .35rem; }
 .product-meta { color:var(--muted); font-size:.77rem; }
 .product-desc { color:var(--muted); font-size:.8rem; line-height:1.4; height:2.25rem; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; margin:.45rem 0 .6rem; }
 .rating-line { font-size:.78rem; color:var(--muted); height:1.2rem; margin:.1rem 0 .15rem; }
@@ -223,9 +208,9 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 .pill-info { background:var(--info_bg); color:var(--info_ink); }
 .pill-ship { background:var(--ship_bg); color:var(--ship_ink); }
 .small-note { color:var(--muted); font-size:.78rem; }
-.thumb { width:64px; height:64px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.7rem; }
-.ph { border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:var(--muted); font:600 11px 'Inter',sans-serif; letter-spacing:.12em; text-transform:uppercase; }
-.ph .em { font-size:2.6rem; letter-spacing:0; }
+.thumb { width:64px; height:64px; border-radius:12px; display:flex; align-items:center; justify-content:center; color:var(--accent_ink); font-size:1.7rem; }
+.ph { border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:var(--accent_ink); font:600 11px 'Inter',sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+.ph .em { color:var(--accent_ink); font-size:2.6rem; letter-spacing:0; }
 
 
 /* ---------- quantity stepper: always one row, +/- always visible ---------- */
@@ -236,7 +221,7 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 .stApp [class*="st-key-qty_"] .stButton>button p { font-size:1.25rem; overflow:visible; }
 
 /* ---------- category tiles ---------- */
-.cat-tile { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; margin-bottom:6px; box-shadow:var(--shadow); }
+.cat-tile { background:var(--soft); border:1px solid var(--line); border-left:4px solid var(--orange); border-radius:14px; padding:16px 16px 10px; margin-bottom:6px; box-shadow:var(--shadow); }
 .cat-tile b { font-family:'Plus Jakarta Sans',sans-serif; font-size:1rem; color:var(--ink); }
 
 /* ---------- stepper & tracker ---------- */
@@ -244,7 +229,7 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 .step { display:flex; align-items:center; gap:9px; padding:7px 15px 7px 8px; border-radius:30px; background:var(--surface); border:1px solid var(--line); color:var(--muted); font-weight:600; font-size:.82rem; }
 .step i { width:24px; height:24px; border-radius:50%; background:var(--bg); display:flex; align-items:center; justify-content:center; font-style:normal; font-size:.74rem; }
 .step.on { color:var(--accent_ink); border-color:var(--accent); background:var(--soft); }
-.step.on i { background:var(--accent); color:#fff; }
+.step.on i { background:var(--accent); color:var(--accent_text); }
 .step.done i { background:var(--soft); color:var(--accent_ink); }
 .track { display:flex; align-items:center; margin:10px 0 12px; overflow-x:auto; }
 .track .node { display:flex; flex-direction:column; align-items:center; gap:5px; min-width:78px; font-size:.72rem; color:var(--muted); font-weight:600; }
@@ -273,10 +258,10 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 .sum-total span:last-child {
   white-space: nowrap;
 }
-.stApp .success-card { background:var(--hero); color:#fff; border-radius:20px; padding:30px 34px; margin-bottom:16px; }
-.stApp .success-card h1 { color:#fff !important; margin:0 0 6px !important; }
-.stApp .success-card p { color:#dfe2ff; margin:0; }
-.check { width:46px; height:46px; border-radius:50%; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:14px; color:#fff; }
+.stApp .success-card { background:var(--hero); color:var(--ink); border-radius:12px; padding:30px 34px; margin-bottom:16px; border:1px solid var(--line); }
+.stApp .success-card h1 { color:var(--ink) !important; margin:0 0 6px !important; }
+.stApp .success-card p { color:var(--muted); margin:0; }
+.check { width:46px; height:46px; border-radius:50%; background:var(--soft); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:14px; color:var(--accent_ink); }
 .empty { text-align:center; padding:38px 10px 14px; }
 .empty .big { font:800 1.25rem 'Plus Jakarta Sans',sans-serif; margin-bottom:4px; color:var(--ink); }
 .empty .small-note { margin-bottom:12px; }
@@ -307,47 +292,120 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 .info-grid .v { font-size:.92rem; color:var(--ink); margin-top:3px; overflow-wrap:anywhere; }
 
 /* ---------- auth screen ---------- */
-.stApp .auth-hero { background:var(--hero); color:#fff; border-radius:24px; padding:44px 42px; min-height:560px; display:flex; flex-direction:column; justify-content:space-between; }
-.stApp .auth-hero .brand { color:#fff; font-size:1.7rem; }
-.stApp .auth-hero .brand-sub { color:#c7cbff; }
-.stApp .auth-hero h1 { color:#fff !important; font-size:2.6rem !important; line-height:1.1; margin:0 0 14px !important; }
-.stApp .auth-hero p { color:#dfe2ff; font-size:1.02rem; max-width:420px; }
-.auth-points { display:flex; flex-direction:column; gap:12px; margin-top:26px; }
-.stApp .auth-points div { display:flex; gap:11px; align-items:center; color:#eceeff; font-size:.92rem; }
-.auth-points span { width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.16); display:flex; align-items:center; justify-content:center; font-size:.78rem; flex:none; }
-.stApp .auth-foot { color:#b9bdf5; font-size:.76rem; }
-.auth-title { font:800 1.7rem 'Plus Jakarta Sans',sans-serif; letter-spacing:-.04em; margin:6px 0 2px; color:var(--ink); }
+.stApp [class*="st-key-card_auth_panel"] {
+  padding:28px 30px 26px; border-radius:14px; box-shadow:var(--shadow);
+}
+.auth-heading { margin:0 0 18px; padding:0 0 18px; border-bottom:1px solid var(--line); }
+.auth-heading .eyebrow { color:var(--ink); margin-bottom:6px; }
+.auth-heading::before { content:""; display:block; width:36px; height:3px; margin-bottom:14px; background:var(--orange); }
+.auth-heading h1 { margin:0 !important; font-size:1.85rem !important; letter-spacing:-.035em; }
+.auth-heading p { color:var(--muted); margin:7px 0 0; font-size:.94rem; }
+.auth-section-title { color:var(--ink); font-size:1.08rem; font-weight:700; margin:12px 0 2px; }
+.auth-section-note { color:var(--muted); font-size:.86rem; margin-bottom:12px; }
+.stApp [class*="st-key-card_auth_panel"] [data-testid="stForm"] {
+  border:0; padding:8px 0 0; background:transparent;
+}
+.stApp [class*="st-key-card_auth_panel"] [data-testid="stForm"] .stTextInput,
+.stApp [class*="st-key-card_auth_panel"] [data-testid="stForm"] .stTextArea,
+.stApp [class*="st-key-card_auth_panel"] [data-testid="stForm"] .stSelectbox {
+  margin-bottom:8px;
+}
+.stApp [class*="st-key-card_auth_panel"] [data-testid="stFormSubmitButton"] {
+  padding-top:8px;
+}
+
+/* ---------- CHASE IT top navigation ---------- */
+[data-testid="stSidebar"] { display:none !important; }
+.stApp [class*="st-key-chase_it_nav"] {
+  position:sticky; top:0; z-index:100;
+  background:var(--ink); border:1px solid var(--accent_h); border-bottom:2px solid var(--orange);
+  border-radius:14px;
+  margin:-3.6rem -1rem 20px; padding:10px 1rem;
+  box-shadow:0 1px 2px rgba(43,45,66,.10);
+}
+.stApp [class*="st-key-chase_it_nav"] [data-testid="stHorizontalBlock"] {
+  align-items:center !important; flex-wrap:nowrap !important;
+}
+.stApp [class*="st-key-chase_it_nav"] [data-testid="stColumn"]:first-child {
+  display:flex; align-items:center;
+}
+.stApp [class*="st-key-chase_it_nav"] .brand {
+  min-height:38px; font-size:1.25rem; color:var(--bg);
+}
+.stApp [class*="st-key-chase_it_nav"] .brand-sub { display:none; }
+.stApp [class*="st-key-chase_it_nav"] .stButton>button {
+  min-height:38px; border-color:transparent; background:transparent;
+  color:var(--bg) !important;
+}
+.stApp [class*="st-key-chase_it_nav"] .stButton>button[kind="primary"] {
+  background:var(--soft) !important; color:var(--accent_ink) !important;
+  border-color:var(--soft) !important; box-shadow:none;
+}
+.stApp [class*="st-key-chase_it_nav"] .stButton>button[kind="primary"] * { color:var(--accent_ink) !important; }
+.stApp [class*="st-key-chase_it_nav"] .st-key-navbar_logout button { border-color:var(--orange); }
+
+/* ---------- responsive homepage banner ---------- */
+.chase-it-banner, .shop-hero {
+  min-height:200px; padding:34px 38px;
+  background:var(--ink); border:1px solid var(--accent);
+  border-radius:12px;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  width:100%; box-sizing:border-box; text-align:center;
+}
+.chase-it-banner::before, .shop-hero::before { content:""; display:block; width:44px; height:4px; background:var(--orange); border-radius:4px; margin-bottom:12px; }
+.chase-it-banner .eyebrow, .chase-it-banner h1, .chase-it-banner p,
+.shop-hero .eyebrow, .shop-hero h1, .shop-hero p { color:var(--bg) !important; text-align:center; }
+.chase-it-banner h1, .shop-hero h1 { width:100%; font-size:2.15rem !important; line-height:1.12 !important; margin:8px 0 12px !important; }
+.chase-it-banner p, .shop-hero p { max-width:560px; color:var(--ink2); margin:0; }
+.stApp [class*="st-key-home_actions"] { margin-top:1.5rem; }
+
+/* ---------- equal product cards ---------- */
+.stApp [class*="st-key-pgrid_"] [class*="st-key-card_"] {
+  min-height:0; height:620px;
+  display:flex; flex-direction:column;
+}
+.stApp [class*="st-key-pgrid_"] [class*="st-key-card_"] [data-testid="stImage"] {
+  height:220px; width:100%; border-radius:8px; background:var(--soft);
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden; border:1px solid var(--line);
+}
+.stApp [class*="st-key-pgrid_"] [class*="st-key-card_"] [data-testid="stImage"] img {
+  width:100% !important; height:220px !important;
+  object-fit:contain !important; object-position:center; padding:12px;
+}
+.product-title { min-height:2.7rem; height:2.7rem; }
+.product-meta { height:1.1rem; }
+.rating-line { height:1.3rem; }
+.product-price { height:1.6rem; }
+.product-desc { height:2.25rem; min-height:2.25rem; }
+.cat-tile { min-height:132px; }
+.stApp [data-testid="stTextInputRootElement"], [data-testid="stNumberInputContainer"], [data-testid="stTextAreaRootElement"] {
+  background:var(--field) !important; border-color:var(--line) !important;
+}
+.auth-heading { max-width:720px; margin:12px auto 18px; }
+.auth-heading h1 { margin:0; }
 
 /* ---------- small screens ---------- */
 @media (max-width:900px) {
   .block-container { padding-left:1rem; padding-right:1rem; }
   .stApp .hero { padding:26px 22px; } .stApp .hero h1 { font-size:1.7rem !important; }
   .pd-title { font-size:1.5rem; }
+  .stApp [class*="st-key-chase_it_nav"] { margin:-2.2rem -1rem 16px; }
+  .stApp [class*="st-key-chase_it_nav"] [data-testid="stHorizontalBlock"] { flex-wrap:wrap !important; }
+  .chase-it-banner, .shop-hero { min-height:220px; padding:26px; }
 }
 @media (max-width:640px) {
-  .st-key-hdr_menu button p, .st-key-theme_top button p { display:none; }
-  .st-key-hdr_menu button, .st-key-theme_top button { padding-left:.6rem; padding-right:.6rem; }
+  .stApp [class*="st-key-chase_it_nav"] .stButton>button { padding-left:.45rem; padding-right:.45rem; }
 }
 @media (max-width:780px) {
-  .stApp .auth-hero { min-height:0; padding:26px 24px; gap:18px; } .stApp .auth-hero h1 { font-size:1.8rem !important; }
-  .auth-points, .auth-foot { display:none; }
+  .stApp [class*="st-key-card_auth_panel"] { padding:22px 18px; }
+  .auth-heading h1 { font-size:1.55rem !important; }
 }
 """
 
-DARK_EXTRA = """
-[data-testid="stDataFrame"] { filter:invert(.92) hue-rotate(180deg); }
-"""
-
-AUTH_CSS = """
-[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stExpandSidebarButton"] { display:none !important; }
-.block-container { padding-top:2.2rem; max-width:1150px; }
-"""
-
-
-def inject_css(auth_screen=False):
-    tokens = THEMES.get(current_theme(), THEMES["light"])
-    root = ":root{" + ";".join(f"--{k}:{v}" for k, v in tokens.items()) + ";color-scheme:" + current_theme() + "}"
-    css = root + STATIC_CSS + (DARK_EXTRA if current_theme() == "dark" else "") + (AUTH_CSS if auth_screen else "")
+def inject_css():
+    root = ":root{" + ";".join(f"--{k}:{v}" for k, v in THEME.items()) + ";color-scheme:light}"
+    css = root + STATIC_CSS
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
@@ -367,11 +425,6 @@ def initials(name):
     if len(parts) == 1:
         return parts[0][:2].upper()
     return (parts[0][0] + parts[-1][0]).upper()
-
-
-def brand_html(sub=True):
-    sub_html = '<div class="brand-sub">ONLINE STORE</div>' if sub else ""
-    return f'<div class="brand"><span class="logo">S</span>Shopify</div>{sub_html}'
 
 
 def avatar_html(user, size=38):
@@ -411,16 +464,12 @@ def stock_label(stock):
     return '<span class="pill">In stock</span>'
 
 
-CATEGORY_EMOJI = {"Electronics": "🎧", "Fashion": "👕", "Home & Kitchen": "🏠", "Beauty & Personal Care": "🧴",
-                  "Stationery": "✏️", "Accessories": "👜", "Sports & Outdoors": "⚽"}
+CATEGORY_EMOJI = {}
 
 
 def _tint(category):
-    """Soft gradient whose hue comes from the category and adapts to the theme."""
-    hue = (sum(ord(c) for c in str(category)) * 37) % 360
-    if current_theme() == "dark":
-        return f"linear-gradient(135deg,hsl({hue} 30% 20%),hsl({(hue + 30) % 360} 30% 15%))"
-    return f"linear-gradient(135deg,hsl({hue} 70% 95%),hsl({(hue + 30) % 360} 60% 90%))"
+    """A restrained neutral surface for product placeholders."""
+    return "#c9ada7"
 
 
 def _local_image(path_text):
@@ -440,7 +489,7 @@ def _resolve_image(product):
     return str(local) if local else None
 
 
-def product_image(product, height=170):
+def product_image(product, height=220):
     source = _resolve_image(product)
     if source:
         try:
@@ -449,8 +498,8 @@ def product_image(product, height=170):
         except Exception:
             pass
     category = product.get("category", "Product")
-    emoji = CATEGORY_EMOJI.get(category, "🛍️")
-    st.markdown(f'<div class="ph" style="height:{height}px;background:{_tint(category)}"><div class="em">{emoji}</div>{esc(category)}</div>',
+    initial = str(category or "Product")[:1].upper()
+    st.markdown(f'<div class="ph" style="height:{height}px;background:{_tint(category)}"><div class="em">{esc(initial)}</div>{esc(category)}</div>',
                 unsafe_allow_html=True)
 
 
@@ -462,8 +511,8 @@ def product_thumb(product):
             return
         except Exception:
             pass
-    emoji = CATEGORY_EMOJI.get(product.get("category", ""), "🛍️")
-    st.markdown(f'<div class="thumb" style="background:{_tint(product.get("category", ""))}">{emoji}</div>', unsafe_allow_html=True)
+    initial = str(product.get("category", "P"))[:1].upper()
+    st.markdown(f'<div class="thumb" style="background:{_tint(product.get("category", ""))}">{esc(initial)}</div>', unsafe_allow_html=True)
 
 
 def status_pill(status):
@@ -512,22 +561,6 @@ def bill_summary(bill):
 def empty_state(title, text):
     st.markdown(f'<div class="empty"><div class="big">{esc(title)}</div><div class="small-note">{esc(text)}</div></div>', unsafe_allow_html=True)
 
-def _logo_data_uri(path_text="images/Logo.png"):
-    local = _local_image(path_text)
-    if not local:
-        return None
-    mime_type, _ = mimetypes.guess_type(local.name)
-    if not mime_type:
-        mime_type = "image/png"
-    encoded = base64.b64encode(local.read_bytes()).decode("ascii")
-    return f"data:{mime_type};base64,{encoded}"
-
-
-def brand_html(sub=True, logo_path="images/Logo.png"):
+def brand_html(sub=True):
     sub_html = '<div class="brand-sub">ONLINE STORE</div>' if sub else ""
-    uri = _logo_data_uri(logo_path)
-    if uri:
-        logo_el = f'<img class="logo" src="{uri}" alt="Store logo">'
-    else:
-        logo_el = '<span class="logo">S</span>'
-    return f'<div class="brand">{logo_el}Shopify</div>{sub_html}'
+    return f'<div class="brand">CHASE IT</div>{sub_html}'

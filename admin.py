@@ -24,7 +24,6 @@ def show_chart(fig):
 
 def page_overview(products, orders):
     ui.page_header("Store overview", "A quick view of store performance, inventory and recent activity.", "ADMIN")
-    theme = ui.current_theme()
     revenue = sum(float(o.get("total", 0)) for o in orders)
     total_customers = sum(1 for u in read_json("users.json", []) if u.get("role") == "customer")
     low = [p for p in products if 0 < int(p.get("stock", 0)) <= 5]
@@ -44,7 +43,7 @@ def page_overview(products, orders):
     with left:
         with ui.card("ov_sales"):
             st.markdown("#### Sales trend")
-            fig = sales_by_day_chart(orders, theme)
+            fig = sales_by_day_chart(orders)
             if fig:
                 show_chart(fig)
             else:
@@ -52,7 +51,7 @@ def page_overview(products, orders):
     with right:
         with ui.card("ov_top"):
             st.markdown("#### Best-selling products")
-            fig = top_products_chart(orders, theme)
+            fig = top_products_chart(orders)
             if fig:
                 show_chart(fig)
             else:

@@ -21,7 +21,7 @@
         "discount_amount": 0.0,
         "delivery_fee": 200,
         "total": 5699.0,
-        "status": "Processing"
+        "status": "Shipped"
     },
     {
         "order_id": 2,
@@ -45,6 +45,30 @@
         "discount_amount": 0.0,
         "delivery_fee": 200,
         "total": 1099.0,
-        "status": "Processing"
+        "status": "Packed"
+    },
+    {
+        "order_id": 3,
+        "username": "jdoe",
+        "customer_name": "John Doe",
+        "phone": "+92 03123456789",
+        "address": "742 Pine Ridge Ave, Denver, CO 80203, US",
+        "date": "2026-11-30 17:30:33",
+        "items": [
+            {
+                "product_id": 1,
+                "name": "Wireless Bluetooth Headphones",
+                "quantity": 1,
+                "unit_price": 5499,
+                "line_total": 5499
+            }
+        ],
+        "subtotal": 5499,
+        "discount_code": "",
+        "discount_percent": 0,
+        "discount_amount": 0.0,
+        "delivery_fee": 200,
+        "total": 5699.0,
+        "status": "Delivered"
     }
 ]

@@ -30,6 +30,17 @@ def calculate_bill(cart, products, discount_code=""):
 
 
 def place_order(username, cart, products, customer_name, discount_code="", phone="", address=""):
+    if not cart:
+        raise ValueError("The cart is empty.")
+    if not str(customer_name or "").strip():
+        raise ValueError("Customer name is required.")
+    if not str(address or "").strip():
+        raise ValueError("Delivery address is required.")
+    for product in products:
+        quantity = int(cart.get(product["id"], 0))
+        stock = int(product.get("stock", 0))
+        if quantity < 0 or quantity > stock:
+            raise ValueError("The cart contains an unavailable quantity.")
     bill = calculate_bill(cart, products, discount_code)
     items = []
     for product in products:

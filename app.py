@@ -1,5 +1,5 @@
 """
-Shopify - Virtual Shopping Cart (Streamlit)
+CHASE IT - Virtual Shopping Cart (Streamlit)
 
 Run with:  streamlit run app.py
 
@@ -12,91 +12,99 @@ Structure
 """
 import streamlit as st
 
-st.set_page_config(page_title="Shopify | Online Store", page_icon="🛍️", layout="wide", initial_sidebar_state="auto")
+st.set_page_config(page_title="CHASE IT | Online Store", page_icon=":material/storefront:", layout="wide", initial_sidebar_state="collapsed")
 
 import admin
 import customer
 from modules import ui
-from modules.auth import authenticate, ensure_admin, register_user
-from modules.common import (ADMIN_NAV, CUSTOMER_NAV, cart_count, cb_logout, go, init_state, theme_toggle)
+from modules.auth import authenticate, ensure_admin, get_user, register_user
+from modules.common import (ADMIN_NAV, CUSTOMER_NAV, cart_count, cb_logout, go, init_state)
 from modules.products import get_products
 from modules.storage import read_json
 from modules.ui import esc
 
 init_state()
-ui.inject_css(auth_screen=st.session_state.user is None)
+ui.inject_css()
 ensure_admin()
+
+active_user = st.session_state.user
+if isinstance(active_user, dict) and active_user.get("role") == "admin":
+    stored_admin = get_user(active_user.get("username", ""))
+    if (not stored_admin or stored_admin.get("role") != "admin"
+            or stored_admin.get("setup_required") or not stored_admin.get("password_hash")):
+        cb_logout()
+        st.session_state.nav = "Authentication"
+        st.session_state.pending_action = None
+        st.rerun()
 
 
 # ------------------------------------------------------------------ sign-in screen
 def render_auth():
-    products = get_products()
-    left, right = st.columns([1.05, 1], gap="large")
-    with left:
-        st.markdown(f"""
-        <div class="auth-hero">
-          <div>{ui.brand_html()}</div>
-          <div>
-            <h1>A better way to shop.</h1>
-            <p>Discover useful things, shop with ease, and keep everything in one place.</p>
-            <div class="auth-points">
-              <div><span>✓</span>{len(products)} thoughtfully picked products across {len({p["category"] for p in products})} categories</div>
-              <div><span>✓</span>Simple cart, promo codes and fast checkout</div>
-              <div><span>✓</span>Order tracking and downloadable PDF receipts</div>
-            </div>
-          </div>
-          <div class="auth-foot">EVERYDAY FINDS · SHOPIFY</div>
-        </div>""", unsafe_allow_html=True)
-    with right:
-        _, toggle_col = st.columns([3, 1])
-        with toggle_col:
-            with st.container(key="theme_top"):
-                theme_toggle("theme_auth")
-        st.markdown('<div class="eyebrow">WELCOME</div><div class="auth-title">Sign in to your account</div>'
-                    '<p class="small-note">New here? Create an account in less than a minute.</p>', unsafe_allow_html=True)
-        if st.session_state.flash_message:
-            st.success(st.session_state.flash_message)
-            st.session_state.flash_message = ""
-        login_tab, register_tab = st.tabs(["Login", "Create account"])
-        with login_tab:
-            with st.form("login_form"):
-                username = st.text_input("Username", placeholder="Enter your username")
-                password = st.text_input("Password", type="password", placeholder="Enter your password")
-                login = st.form_submit_button("Sign in", type="primary", width="stretch")
-            if login:
-                found = authenticate(username.strip(), password)
-                if found:
-                    st.session_state.user = found
-                    st.session_state.nav = "Overview" if found.get("role") == "admin" else "Home"
-                    st.rerun()
-                else:
-                    st.error("The username or password is incorrect.")
-            st.caption("Demo admin: username `admin` · password `admin`")
-        with register_tab:
-            with st.form("register_form"):
-                full_name = st.text_input("Full name")
-                new_username = st.text_input("Choose a username")
-                e1, e2 = st.columns(2)
-                email = e1.text_input("Email address")
-                phone = e2.text_input("Phone number", placeholder="e.g. 0300 1234567")
-                address = st.text_area("Address (optional, you can add it later)", height=80)
-                new_password = st.text_input("Create password", type="password")
-                confirm_password = st.text_input("Confirm password", type="password")
-                register = st.form_submit_button("Create account", type="primary", width="stretch")
-            if register:
-                if not all([full_name.strip(), new_username.strip(), email.strip(), phone.strip(), new_password]):
-                    st.error("Please complete every field except the address.")
-                elif len(new_password) < 6:
-                    st.error("Your password must contain at least 6 characters.")
-                elif new_password != confirm_password:
-                    st.error("The passwords do not match.")
-                else:
-                    ok, message = register_user(full_name.strip(), new_username.strip(), email, phone, new_password, address)
-                    if ok:
-                        st.session_state.flash_message = message
+    if st.session_state.flash_message:
+        st.success(st.session_state.flash_message)
+        st.session_state.flash_message = ""
+    _, panel_col, _ = st.columns([1, 2.2, 1])
+    with panel_col:
+        with ui.card("auth_panel"):
+            st.markdown('<div class="auth-heading"><div class="eyebrow">CHASE IT account</div>'
+                        '<h1>Your marketplace, your way.</h1>'
+                        '<p>Log in to continue, or sign up to start shopping.</p></div>',
+                        unsafe_allow_html=True)
+            login_tab, signup_tab = st.tabs(["Log in", "Sign up"])
+            with login_tab:
+                st.markdown('<div class="auth-section-title">Welcome back</div>'
+                            '<div class="auth-section-note">Enter your account details to continue.</div>',
+                            unsafe_allow_html=True)
+                with st.form("login_form", clear_on_submit=False):
+                    username = st.text_input("Username", placeholder="Enter your username", key="auth_username")
+                    password = st.text_input("Password", type="password", placeholder="Enter your password", key="auth_password")
+                    submitted = st.form_submit_button("Log in", type="primary", width="stretch")
+                if submitted:
+                    found = authenticate(username.strip(), password)
+                    if found:
+                        st.session_state.user = found
+                        pending = st.session_state.pending_action
+                        st.session_state.pending_action = None
+                        destinations = ["My Cart", "Wishlist", "Orders", "Account"]
+                        st.session_state.nav = pending if pending in destinations else (
+                            "Overview" if found.get("role") == "admin" else "Home"
+                        )
                         st.rerun()
                     else:
-                        st.error(message)
+                        st.error("The username or password is incorrect.")
+            with signup_tab:
+                st.markdown('<div class="auth-section-title">Create your account</div>'
+                            '<div class="auth-section-note">A few details are all you need to get started.</div>',
+                            unsafe_allow_html=True)
+                with st.form("signup_form", clear_on_submit=False):
+                    name_col, username_col = st.columns(2)
+                    full_name = name_col.text_input("Full name", placeholder="Your name", key="signup_full_name")
+                    username = username_col.text_input("Username", placeholder="Choose a username", key="signup_username")
+                    email = st.text_input("Email address", placeholder="name@example.com", key="signup_email")
+                    country_col, phone_col = st.columns([1, 2])
+                    country_col.selectbox("Country", ["Pakistan (+92)"], key="signup_country")
+                    with phone_col:
+                        phone = st.text_input("Mobile number", placeholder="03XXXXXXXXX", key="signup_phone")
+                    address = st.text_area("Address (optional)", height=80, key="signup_address")
+                    password_col, confirm_col = st.columns(2)
+                    password = password_col.text_input("Create password", type="password", key="signup_password")
+                    confirm = confirm_col.text_input("Confirm password", type="password", key="signup_confirm")
+                    submitted = st.form_submit_button("Sign up", type="primary", width="stretch")
+                if submitted:
+                    if not all([full_name.strip(), username.strip(), email.strip(), phone.strip(), password]):
+                        st.error("Complete all required fields.")
+                    elif len(password) < 6:
+                        st.error("Your password must contain at least 6 characters.")
+                    elif password != confirm:
+                        st.error("The passwords do not match.")
+                    else:
+                        ok, message = register_user(full_name.strip(), username.strip(), email, phone,
+                                                    password, address)
+                        if ok:
+                            st.session_state.flash_message = message
+                            st.rerun()
+                        else:
+                            st.error(message)
 
 
 # ------------------------------------------------------------------ shell (sidebar + top bar)
@@ -116,43 +124,63 @@ def render_sidebar(user, products):
                       type="primary" if active == name else "secondary", on_click=go, args=(name,))
         st.divider()
         st.caption(f"{len(products)} products in catalogue")
-        with st.container(key="theme_side"):
-            theme_toggle("theme_side_btn")
         st.button("Log out", key="logout_btn", icon=":material/logout:", width="stretch", on_click=cb_logout)
 
 
-def render_topbar(user, is_admin):
-    """Menu + (search) + cart + theme. Stays on one row on every screen size, and the Menu button
-    always works, even when the sidebar is collapsed on a small screen."""
+def render_navbar(user=None, is_admin=False):
     active = "Shop" if st.session_state.nav == "Product" else st.session_state.nav
-    with st.container(key="topbar"):
-        if is_admin:
-            menu_col, space_col, theme_col = st.columns([1, 6, 1], gap="small")
+    with st.container(key="chase_it_nav"):
+        if not user:
+            brand, home, shop, cart, login = st.columns([3, 1, 1, 1, 1.2], gap="small")
+            brand.markdown(ui.brand_html(sub=False), unsafe_allow_html=True)
+            home.button("Home", key="nav_public_home", width="stretch",
+                        type="primary" if active == "Home" else "tertiary", on_click=go, args=("Home",))
+            shop.button("Shop", key="nav_public_shop", width="stretch",
+                        type="primary" if active == "Shop" else "secondary", on_click=go, args=("Shop",))
+            if cart.button("Cart", key="nav_public_cart", width="stretch", icon=":material/shopping_cart:"):
+                st.session_state.pending_action = "My Cart"
+                st.session_state.nav = "Authentication"
+                st.rerun()
+            login.button("Log in", key="nav_public_login", width="stretch", on_click=go, args=("Authentication",))
+        elif is_admin:
+            brand, *slots = st.columns([3] + [1] * len(ADMIN_NAV) + [1], gap="small")
+            brand.markdown(ui.brand_html(sub=False), unsafe_allow_html=True)
+            for slot, (name, icon) in zip(slots[:-1], ADMIN_NAV):
+                slot.button(name, key=f"navbar_{name}", icon=icon, width="stretch",
+                            type="primary" if active == name else "tertiary", on_click=go, args=(name,))
+            slots[-1].button("Log out", key="navbar_logout", width="stretch", icon=":material/logout:",
+                             on_click=cb_logout)
         else:
-            menu_col, space_col, cart_col, theme_col = st.columns([1, 6, 1.6, 1], gap="small")
-        with menu_col:
-            with st.container(key="hdr_menu"):
-                with st.popover("Menu", icon=":material/menu:"):
-                    for name, icon in (ADMIN_NAV if is_admin else CUSTOMER_NAV):
-                        st.button(name, key=f"pm_{name}", icon=icon, width="stretch",
-                                  type="primary" if active == name else "secondary", on_click=go, args=(name,))
-                    st.button("Log out", key="pm_logout", icon=":material/logout:", width="stretch", on_click=cb_logout)
-        if is_admin:
-            space_col.write("")
-        else:
-            space_col.text_input("Search products", key="shop_search", placeholder="Search products, categories or descriptions…",
-                                 label_visibility="collapsed", on_change=go, args=("Shop",))
-            count = cart_count()
-            cart_col.button(f"Cart · {count}" if count else "Cart", key="hdr_cart", icon=":material/shopping_cart:", type="primary",
-                            width="stretch", on_click=go, args=("My Cart",))
-        with theme_col:
-            with st.container(key="theme_top"):
-                theme_toggle("theme_top_btn")
+            public_items = [
+                ("Home", ":material/home:"), ("Shop", ":material/storefront:"),
+                ("Wishlist", ":material/favorite:"), ("Orders", ":material/receipt_long:"),
+                ("My Cart", ":material/shopping_cart:"), ("Account", ":material/person:")
+            ]
+            brand, *slots = st.columns([3] + [1] * len(public_items) + [1], gap="small")
+            brand.markdown(ui.brand_html(sub=False), unsafe_allow_html=True)
+            for slot, (name, icon) in zip(slots[:-1], public_items):
+                label = f"Cart ({cart_count()})" if name == "My Cart" and cart_count() else (
+                    "Cart" if name == "My Cart" else name)
+                slot.button(label, key=f"navbar_{name}", icon=icon, width="stretch",
+                            type="primary" if active == name else "tertiary", on_click=go, args=(name,))
+            slots[-1].button("Log out", key="navbar_logout", width="stretch", icon=":material/logout:",
+                             on_click=cb_logout)
 
 
 # ------------------------------------------------------------------ router
 if st.session_state.user is None:
-    render_auth()
+    products = get_products()
+    render_navbar()
+    if st.session_state.nav not in ("Home", "Shop", "Product", "Authentication"):
+        st.session_state.nav = "Home"
+    if st.session_state.nav == "Authentication":
+        render_auth()
+    elif st.session_state.nav == "Product":
+        customer.render("Product", None, products, read_json("orders.json", []))
+    elif st.session_state.nav == "Shop":
+        customer.render("Shop", None, products, read_json("orders.json", []))
+    else:
+        customer.render("Home", None, products, read_json("orders.json", []))
     st.stop()
 
 user = st.session_state.user
@@ -171,8 +199,7 @@ if st.session_state.toast:
     st.session_state.toast = None
     st.toast(message, icon=icon)
 
-render_sidebar(user, products)
-render_topbar(user, is_admin)
+render_navbar(user, is_admin)
 page = st.session_state.nav
 
 if is_admin:

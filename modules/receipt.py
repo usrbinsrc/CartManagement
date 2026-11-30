@@ -12,7 +12,7 @@ def create_receipt_pdf(order):
     y = height - 55
 
     pdf.setFont("Helvetica-Bold", 22)
-    pdf.drawString(50, y, "SHOPIFY")
+    pdf.drawString(50, y, "CHASE IT")
     y -= 30
     pdf.setFont("Helvetica-Bold", 14)
     pdf.drawString(50, y, f"Receipt - Order #{order['order_id']}")
@@ -72,7 +72,7 @@ def create_receipt_pdf(order):
         y -= 20
 
     pdf.setFont("Helvetica-Oblique", 9)
-    pdf.drawString(50, 45, "Thank you for shopping with Shopify!")
+    pdf.drawString(50, 45, "Thank you for shopping with CHASE IT!")
     pdf.save()
     buffer.seek(0)
     return buffer.getvalue()

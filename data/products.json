@@ -4,7 +4,7 @@
         "name": "Wireless Bluetooth Headphones",
         "category": "Electronics",
         "price": 5499,
-        "stock": 17,
+        "stock": 16,
         "description": "Comfortable wireless headphones with clear everyday sound.",
         "image": "images/Wireless bluetooth headphone.png",
         "featured": true
@@ -206,7 +206,7 @@
         "price": 1299,
         "stock": 40,
         "description": "Reusable insulated bottle for hot and cold drinks.",
-        "image": "images/Insulated water bottle.png",
+        "image": "images/Insulated Water bottle.png",
         "featured": true
     },
     {

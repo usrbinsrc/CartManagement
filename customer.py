@@ -2,11 +2,11 @@
 import streamlit as st
 
 from modules import ui
-from modules.auth import (change_password, get_user, remove_avatar, save_address, save_avatar,
+from modules.auth import (change_password, get_user, normalize_phone, remove_avatar, save_address, save_avatar,
                           update_profile, valid_phone)
 from modules.checkout import DELIVERY_FEE, calculate_bill, place_order
 from modules.common import (PAGE_SIZE, SORT_OPTIONS, cart_count, cb_add_to_cart, cb_cart_quantity, cb_clear_cart,
-                            cb_remove_item, cb_restock, go, items_table, notify, order_card, product_by_id,
+                            cb_remove_item, cb_restock, cb_toggle_wishlist, go, items_table, notify, order_card, product_by_id,
                             qty_stepper)
 from modules.products import get_products
 from modules.receipt import create_receipt_pdf
@@ -62,17 +62,33 @@ def product_card(p, prefix, ratings):
             f'<div class="product-desc">{esc(p.get("description", ""))}</div>', unsafe_allow_html=True)
         st.button("View details", key=f"{prefix}_view_{pid}", width="stretch", icon=":material/visibility:",
                   on_click=go, args=("Product",), kwargs={"product_id": pid})
+        saved = pid in st.session_state.wishlist
+        if st.session_state.user is None:
+            st.button("Login to save", key=f"{prefix}_wish_{pid}", width="stretch",
+                      icon=":material/favorite:", on_click=go, args=("Authentication",))
+        else:
+            st.button("Remove from wishlist" if saved else "Save to wishlist",
+                      key=f"{prefix}_wish_{pid}", width="stretch", icon=":material/favorite:",
+                      on_click=cb_toggle_wishlist, args=(pid, p["name"]))
         if stock > 0:
             qty_key = f"qty_{pid}"
             st.session_state[qty_key] = max(1, min(stock, int(st.session_state.get(qty_key, 1))))
             qty = st.session_state[qty_key]
             st.markdown(f'<div class="incart">{f"{in_cart} in your cart" if in_cart else "&nbsp;"}</div>', unsafe_allow_html=True)
             qty_stepper(f"{prefix}_{pid}", qty_key, qty, stock)
-            st.button("Add to cart", key=f"{prefix}_add_{pid}", type="primary", width="stretch", icon=":material/add_shopping_cart:",
-                      on_click=cb_add_to_cart, args=(pid, qty_key, stock, p["name"]))
+            if st.session_state.user is None:
+                st.button("Login to add", key=f"{prefix}_add_{pid}", type="primary", width="stretch",
+                          icon=":material/login:", on_click=go, args=("Authentication",))
+            else:
+                st.button("Add to cart", key=f"{prefix}_add_{pid}", type="primary", width="stretch", icon=":material/add_shopping_cart:",
+                          on_click=cb_add_to_cart, args=(pid, qty_key, stock, p["name"]))
         else:
-            st.button("Request restock alert", key=f"{prefix}_notify_{pid}", width="stretch", icon=":material/notifications:",
-                      on_click=cb_restock, args=(p, st.session_state.user["username"]))
+            if st.session_state.user is None:
+                st.button("Login to request restock", key=f"{prefix}_notify_{pid}", width="stretch",
+                          icon=":material/login:", on_click=go, args=("Authentication",))
+            else:
+                st.button("Request restock alert", key=f"{prefix}_notify_{pid}", width="stretch", icon=":material/notifications:",
+                          on_click=cb_restock, args=(p, st.session_state.user["username"]))
 
 
 def product_grid(items, prefix):
@@ -87,22 +103,23 @@ def product_grid(items, prefix):
 
 # ------------------------------------------------------------------ home & shop
 def page_home(user, products):
-    st.markdown('<div class="hero"><div class="eyebrow">THE SHOPIFY EDIT</div><h1>Good finds. Better everyday.</h1>'
-                '<p>Thoughtfully picked essentials across tech, lifestyle, home and more.</p></div>', unsafe_allow_html=True)
-    b1, b2, _ = st.columns([1.5, 1.5, 4])
-    b1.button("Start shopping", icon=":material/storefront:", type="primary", width="stretch", key="home_cta_shop",
-              on_click=go, args=("Shop",), kwargs={"shop_search": "", "shop_category": "All"})
-    b2.button("View cart", icon=":material/shopping_cart:", width="stretch", key="home_cta_cart", on_click=go, args=("My Cart",))
-
-    available = [p for p in products if p.get("stock", 0) > 0]
-    a, b, c = st.columns(3)
-    a.metric("Products to explore", len(products))
-    b.metric("Available right now", len(available))
-    c.metric("Items in your cart", cart_count())
-
-    ui.section_head("Featured products")
-    featured = sorted(available, key=lambda p: p.get("featured", False), reverse=True)[:4]
-    product_grid(featured, "home")
+    st.markdown('<div class="chase-it-banner"><div class="eyebrow">CHASE IT marketplace</div>'
+                '<h1>Everyday finds, all in one place.</h1>'
+                '<p>Explore practical essentials for work, home and travel.</p></div>',
+                unsafe_allow_html=True)
+    with st.container(key="home_actions"):
+        _, b1, b2, _ = st.columns([2, 1.4, 1.4, 2])
+        b1.button("Start shopping", icon=":material/storefront:", type="primary", width="stretch",
+                  key="home_cta_shop", on_click=go, args=("Shop",),
+                  kwargs={"shop_search": "", "shop_category": "All"})
+        if b2.button("View cart", icon=":material/shopping_cart:", width="stretch", key="home_cta_cart"):
+            if user is None:
+                st.session_state.pending_action = "My Cart"
+                st.session_state.nav = "Authentication"
+                st.info("Log in or sign up to access your cart.")
+                st.rerun()
+            go("My Cart")
+            st.rerun()
 
     ui.section_head("Shop by category")
     cats = sorted(set(p["category"] for p in products))
@@ -117,9 +134,17 @@ def page_home(user, products):
                     st.button("Browse", key=f"cat_{cat}", icon=":material/arrow_forward:", width="stretch",
                               on_click=go, args=("Shop",), kwargs={"shop_category": cat, "shop_search": ""})
 
+    available = [p for p in products if p.get("stock", 0) > 0]
+    ui.section_head("Featured products")
+    featured = sorted(available, key=lambda p: p.get("featured", False), reverse=True)[:4]
+    product_grid(featured, "home")
+
 
 def page_shop(user, products):
-    ui.page_header("Shop all products", "Explore the catalogue and add your favourites to the cart.", "SHOP")
+    st.markdown('<div class="shop-hero"><div class="eyebrow">SHOP NOW</div>'
+                '<h1>CHASE IT - GET IT</h1>'
+                '<p>Explore the catalogue and add your favourites to the cart.</p></div>',
+                unsafe_allow_html=True)
     categories = ["All"] + sorted(set(p["category"] for p in products))
     if st.session_state.shop_category not in categories:
         st.session_state.shop_category = "All"
@@ -212,7 +237,12 @@ def _reviews_tab(user, product, orders):
     else:
         ui.empty_state("No reviews yet", "Be the first to share what you think about this product.")
     st.divider()
-    _review_form(user, product, orders)
+    if user is None:
+        st.info("Log in or sign up to write or update a product review.")
+        st.button("Log in / Sign up", type="primary", key=f"rv_auth_{product['id']}",
+                  on_click=go, args=("Authentication",))
+    else:
+        _review_form(user, product, orders)
 
 
 def page_product(user, products, orders):
@@ -245,11 +275,19 @@ def page_product(user, products, orders):
             if in_cart:
                 st.markdown(f'<div class="incart">{in_cart} in your cart</div>', unsafe_allow_html=True)
             qty_stepper(f"pd_{pid}", qty_key, st.session_state[qty_key], stock)
-            st.button("Add to cart", key=f"pd_add_{pid}", type="primary", width="stretch", icon=":material/add_shopping_cart:",
-                      on_click=cb_add_to_cart, args=(pid, qty_key, stock, product["name"]))
+            if user is None:
+                st.button("Login to add to cart", key=f"pd_add_{pid}", type="primary", width="stretch",
+                          icon=":material/login:", on_click=go, args=("Authentication",))
+            else:
+                st.button("Add to cart", key=f"pd_add_{pid}", type="primary", width="stretch", icon=":material/add_shopping_cart:",
+                          on_click=cb_add_to_cart, args=(pid, qty_key, stock, product["name"]))
         else:
-            st.button("Request restock alert", key=f"pd_notify_{pid}", width="stretch", icon=":material/notifications:",
-                      on_click=cb_restock, args=(product, user["username"]))
+            if user is None:
+                st.button("Login to request restock", key=f"pd_notify_{pid}", width="stretch",
+                          icon=":material/login:", on_click=go, args=("Authentication",))
+            else:
+                st.button("Request restock alert", key=f"pd_notify_{pid}", width="stretch", icon=":material/notifications:",
+                          on_click=cb_restock, args=(product, user["username"]))
 
     tab_desc, tab_specs, tab_reviews = st.tabs(["Description", "Details", f"Reviews ({count})"])
     with tab_desc:
@@ -344,16 +382,24 @@ def _attempt_order(user, cart):
     elif not st.session_state.get("ck_confirm"):
         st.error("Please tick the box to confirm your delivery address.")
     else:
-        order = place_order(user["username"], cart.copy(), fresh, name, st.session_state.discount_code, phone, address)
-        if st.session_state.get("ck_save"):
-            save_address(user["username"], phone, address)
-            st.session_state.user = get_user(user["username"]) or user
-        st.session_state.last_order = order
-        st.session_state.cart = {}
-        st.session_state.discount_code = ""
-        st.session_state.checkout_step = "done"
-        st.session_state.clear_checkout_form = True  # cleared at the start of the next run (widgets can't be reset mid-run)
-        st.rerun()
+        try:
+            normalized_phone = normalize_phone(phone)
+            if normalized_phone is None:
+                st.error("Enter a Pakistani mobile number such as 03XXXXXXXXX or +92 3XXXXXXXXX.")
+                return
+            order = place_order(user["username"], cart.copy(), fresh, name, st.session_state.discount_code,
+                                normalized_phone, address)
+            if st.session_state.get("ck_save"):
+                save_address(user["username"], normalized_phone, address)
+                st.session_state.user = get_user(user["username"]) or user
+            st.session_state.last_order = order
+            st.session_state.cart = {}
+            st.session_state.discount_code = ""
+            st.session_state.checkout_step = "done"
+            st.session_state.clear_checkout_form = True
+            st.rerun()
+        except ValueError as exc:
+            st.error(str(exc))
 
 
 def render_summary(user, products, bill, step):
@@ -401,7 +447,7 @@ def render_confirmation():
             ui.bill_summary(order)
             st.download_button("Download receipt (PDF)", create_receipt_pdf(order), file_name=f"receipt_{order['order_id']}.pdf",
                                mime="application/pdf", icon=":material/download:", type="primary", width="stretch", key="dl_latest")
-            st.button("View my orders", key="conf_orders", width="stretch", icon=":material/receipt_long:", on_click=go, args=("My Orders",))
+            st.button("View orders", key="conf_orders", width="stretch", icon=":material/receipt_long:", on_click=go, args=("Orders",))
             st.button("Continue shopping", key="conf_shop", width="stretch", icon=":material/storefront:", on_click=go, args=("Shop",))
 
 
@@ -445,6 +491,17 @@ def page_cart(user, products):
 
 
 # ------------------------------------------------------------------ orders & account
+def page_wishlist(user, products):
+    ui.page_header("Your wishlist", "Products saved for later.", "MY WISHLIST")
+    wishlist = st.session_state.wishlist
+    items = [p for p in products if p["id"] in wishlist]
+    if not items:
+        with ui.card("wishlist_empty"):
+            ui.empty_state("Your wishlist is empty", "Save products from the shop or homepage.")
+        return
+    product_grid(items, "wishlist")
+
+
 def page_orders(user, orders):
     ui.page_header("Your orders", "Track your purchases and download receipts.", "MY ORDERS")
     mine = [o for o in orders if o.get("username") == user["username"]]
@@ -555,7 +612,9 @@ def render(page, user, products, orders):
         page_product(user, products, orders)
     elif page == "My Cart":
         page_cart(user, products)
-    elif page == "My Orders":
+    elif page == "Wishlist":
+        page_wishlist(user, products)
+    elif page == "Orders":
         page_orders(user, orders)
     elif page == "Account":
         page_account(user, orders)

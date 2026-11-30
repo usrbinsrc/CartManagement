@@ -11,8 +11,9 @@ from modules.products import get_products
 from modules.receipt import create_receipt_pdf
 from modules.storage import read_json, write_json
 from modules.ui import esc, money
+from modules.wishlist import toggle_wishlist
 
-STORE_NAME = "Shopify"
+STORE_NAME = "CHASE IT"
 DEFAULT_CATEGORIES = ["Electronics", "Fashion", "Home & Kitchen", "Beauty & Personal Care",
                       "Stationery", "Accessories", "Sports & Outdoors"]
 ORDER_STATUSES = ["Processing", "Packed", "Shipped", "Delivered", "Cancelled"]
@@ -20,18 +21,18 @@ SORT_OPTIONS = ["Featured", "Price: low to high", "Price: high to low", "Name: A
 PAGE_SIZE = 12
 
 CUSTOMER_NAV = [("Home", ":material/home:"), ("Shop", ":material/storefront:"),
-                ("My Cart", ":material/shopping_cart:"), ("My Orders", ":material/receipt_long:"),
+                ("Wishlist", ":material/favorite:"), ("My Cart", ":material/shopping_cart:"), ("Orders", ":material/receipt_long:"),
                 ("Account", ":material/person:")]
 ADMIN_NAV = [("Overview", ":material/dashboard:"), ("Products", ":material/inventory_2:"),
              ("Orders", ":material/local_shipping:"), ("Discounts", ":material/sell:"),
              ("Reviews", ":material/reviews:")]
 
-DEFAULT_STATE = {"user": None, "cart": {}, "discount_code": "", "flash_message": "", "toast": None,
+DEFAULT_STATE = {"user": None, "cart": {}, "wishlist": [], "discount_code": "", "flash_message": "", "toast": None,
                  "nav": "Home", "checkout_step": "cart", "last_order": None, "shop_search": "",
                  "shop_category": "All", "shop_sort": "Featured", "shop_limit": PAGE_SIZE,
-                 "shop_sig": None, "product_table_version": 0, "product_id": None, "theme": "light"}
+                 "shop_sig": None, "product_table_version": 0, "product_id": None, "pending_action": None}
 
-_CLEAR_ON_LOGOUT = ("user", "cart", "discount_code", "checkout_step", "last_order", "nav", "shop_search",
+_CLEAR_ON_LOGOUT = ("user", "cart", "wishlist", "discount_code", "checkout_step", "last_order", "nav", "shop_search",
                     "shop_category", "shop_sort", "shop_limit", "shop_sig", "discount_entry", "product_id")
 
 
@@ -42,11 +43,6 @@ def init_state():
     if st.session_state.pop("clear_checkout_form", False):
         for key in ("ck_name", "ck_phone", "ck_address", "ck_save", "ck_confirm"):
             st.session_state.pop(key, None)
-    # Remember the theme across browser refreshes through the page address (?theme=dark).
-    if "theme_loaded" not in st.session_state:
-        st.session_state.theme_loaded = True
-        saved = st.query_params.get("theme", "light")
-        st.session_state.theme = saved if saved in ("light", "dark") else "light"
 
 
 # ------------------------------------------------------------------ helpers & callbacks
@@ -77,21 +73,6 @@ def cb_logout():
     for key in list(st.session_state.keys()):
         if key.startswith(("qty_", "ck_", "pf_", "rv_")) or key in _CLEAR_ON_LOGOUT:
             st.session_state.pop(key, None)
-
-
-def cb_toggle_theme():
-    new = "dark" if st.session_state.theme == "light" else "light"
-    st.session_state.theme = new
-    st.query_params["theme"] = new
-
-
-def theme_toggle(key):
-    """Button that flips between light and dark mode (text is hidden on phones by CSS, the icon stays)."""
-    dark = st.session_state.theme == "dark"
-    full = key.startswith("theme_side")
-    label = ("Light mode" if dark else "Dark mode") if full else ("Light" if dark else "Dark")
-    st.button(label, key=key, icon=":material/light_mode:" if dark else ":material/dark_mode:",
-              help="Switch to light mode" if dark else "Switch to dark mode", width="stretch", on_click=cb_toggle_theme)
 
 
 def cb_change_qty(qty_key, delta, stock):
@@ -126,6 +107,15 @@ def cb_clear_cart():
     st.session_state.discount_code = ""
     st.session_state.checkout_step = "cart"
     notify("Your cart has been cleared", ":material/delete:")
+
+
+def cb_toggle_wishlist(pid, name):
+    wishlist = st.session_state.wishlist
+    toggle_wishlist(wishlist, pid)
+    if pid in wishlist:
+        notify(f"Saved {name} to your wishlist")
+    else:
+        notify(f"Removed {name} from your wishlist", ":material/info:")
 
 
 def cb_restock(product, username):

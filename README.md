@@ -1,11 +1,10 @@
-# Shopify — Virtual Shopping Cart
+# CHASE IT — Virtual Shopping Cart
 
-A Streamlit online store for a Python group project. Sign in, browse, open product pages with reviews, add to cart, confirm your delivery address, check out and track orders. Admins manage products, orders, discounts and reviews. Data is stored in JSON files.
+A Streamlit marketplace. Visitors can browse the catalogue, then log in or sign up for cart, wishlist, checkout and account features. Administrators manage products, orders, discounts and reviews. Data is stored in JSON files.
 
-## What's included
 
-### Customer area (`customer.py`)
-- Registration with email and phone, login, **light / dark mode**
+## Customer area (`customer.py`)
+- Registration with email and phone, login, **single light theme**
 - Home page, shop with category chips, sorting, search and "Show more"
 - **Product details page**: large image, rating, description, highlights, details table and **customer reviews** (star rating, written review, "Verified purchase" badge)
 - Quantity stepper with always-visible **+ / −** buttons
@@ -14,47 +13,28 @@ A Streamlit online store for a Python group project. Sign in, browse, open produ
 - Order confirmation with PDF receipt, order history with status tracker
 - **Account page**: email, phone, address, **profile photo**, edit profile, change password
 
-### Admin area (`admin.py`)
-- Overview dashboard with theme-aware charts, low-stock alerts, restock requests
+## Admin area (`admin.py`)
+- Overview dashboard with palette-matched charts, low-stock alerts, restock requests
 - Products (with optional "Highlights" shown on the product page), orders (shows delivery address), discount codes
 - **Review moderation**: read and delete customer reviews
 
 ## Setup in VS Code
 
 ```bash
-pip install -U -r requirements.txt
-streamlit run app.py
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
 Streamlit 1.50 or newer is required.
 
 ## Demo account
 
-- Admin — username: `admin`, password: `admin`
-- Customers create their own account on the sign-in page.
+- Admin: username = `admin` password = `admin` (configured with `CHASE_IT_ADMIN_USERNAME` and `CHASE_IT_ADMIN_PASSWORD` in `.streamlit/secrets.toml`)
+- User: username = `jdoe` password = `123456`
 
-This is an educational project, not a production e-commerce system. Password hashing and local JSON storage are for demonstration only. Change the admin password before sharing.
 
-## Project structure
-
-```
-app.py               page setup, theme, sign-in screen, sidebar + top bar, routing
-customer.py          all customer pages
-admin.py             all admin pages
-modules/common.py    shared state, navigation callbacks, quantity stepper, order card
-modules/ui.py        light/dark themes, stylesheet, visual components
-modules/auth.py      registration, login, profile, profile photo, password
-modules/checkout.py  bill calculation (delivery fee, discounts) and order placement
-modules/reviews.py   product reviews and ratings
-modules/cart.py, products.py, receipt.py, reports.py, storage.py
-.streamlit/config.toml   base theme colours
-Data/                products, users, orders, reviews, discounts, notifications (JSON)
-Data/avatars/        profile photos (created automatically)
-images/              optional local product images
-```
 
 ## Notes
 
 - Change the delivery fee in one place: `DELIVERY_FEE` in `modules/checkout.py`.
-- The chosen theme is remembered in the page address (`?theme=dark`).
 - Product images: put files in `images/` and set a product's image to `images/name.jpg`, or paste an image URL in **Admin → Products**.

@@ -1,9 +1,15 @@
 """Account helpers: password hashing, registration, login and profile data."""
 import base64
 import hashlib
+import os
 import re
+import tomllib
 from datetime import datetime
 from io import BytesIO
+from pathlib import Path
+
+import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 
 from modules.storage import DATA_DIR, read_json, write_json
 
@@ -21,20 +27,60 @@ def valid_email(email):
 
 
 def valid_phone(phone):
-    phone = phone.strip()
-    digits = re.sub(r"\D", "", phone)
-    return bool(re.fullmatch(r"\+?[\d\s\-()]+", phone)) and 10 <= len(digits) <= 15
+    return normalize_phone(phone) is not None
+
+
+def normalize_phone(phone):
+    """Normalize a Pakistani mobile number to +92 3XXXXXXXXX."""
+    value = str(phone or "").strip()
+    compact = re.sub(r"[\s\-()]", "", value)
+    if re.fullmatch(r"03\d{9}", compact):
+        return "+92 " + compact
+    if re.fullmatch(r"\+923\d{9}", compact):
+        return "+92 " + compact[3:]
+    if re.fullmatch(r"923\d{9}", compact):
+        return "+92 " + compact[2:]
+    return None
 
 
 def ensure_admin():
-    """Make sure the demo administrator account always exists."""
+    """Provision an administrator from environment variables or local Streamlit secrets."""
     users = read_json("users.json", [])
-    if not any(u.get("username", "").lower() == "admin" for u in users):
+    admin = next((u for u in users if u.get("role") == "admin"), None)
+    try:
+        credentials = st.secrets
+    except StreamlitSecretNotFoundError:
+        credentials = {}
+    if not credentials:
+        secrets_path = Path(__file__).resolve().parent.parent / ".streamlit" / "secrets.toml"
+        if secrets_path.exists():
+            with secrets_path.open("rb") as secrets_file:
+                credentials = tomllib.load(secrets_file)
+    username = os.getenv("CHASE_IT_ADMIN_USERNAME", "").strip() or str(
+        credentials.get("CHASE_IT_ADMIN_USERNAME", "")
+    ).strip()
+    password = os.getenv("CHASE_IT_ADMIN_PASSWORD", "") or str(
+        credentials.get("CHASE_IT_ADMIN_PASSWORD", "")
+    )
+    if admin is not None:
+        if username and password:
+            admin["username"] = username
+            admin["full_name"] = "Store Administrator"
+            admin["password_hash"] = password_hash(password)
+            admin["setup_required"] = False
+            write_json("users.json", users)
+        elif admin.get("password_hash") == password_hash("admin"):
+            admin["password_hash"] = ""
+            admin["setup_required"] = True
+            write_json("users.json", users)
+        return
+    if username and password:
         users.append({
-            "username": "admin",
+            "username": username,
             "full_name": "Store Administrator",
-            "password_hash": password_hash("admin"),
+            "password_hash": password_hash(password),
             "role": "admin",
+            "setup_required": False,
         })
         write_json("users.json", users)
 
@@ -49,8 +95,9 @@ def register_user(full_name, username, email, phone, password, address=""):
         return False, "Username must be 3-30 characters: letters, numbers, dot, dash or underscore."
     if not valid_email(email):
         return False, "Please enter a valid email address."
-    if not valid_phone(phone):
-        return False, "Please enter a valid phone number (10-15 digits)."
+    normalized_phone = normalize_phone(phone)
+    if normalized_phone is None:
+        return False, "Enter a Pakistani mobile number such as 03XXXXXXXXX or +92 3XXXXXXXXX."
     users = read_json("users.json", [])
     if any(u.get("username", "").lower() == username.lower() for u in users):
         return False, "That username is already taken. Please choose another."
@@ -60,7 +107,7 @@ def register_user(full_name, username, email, phone, password, address=""):
         "username": username,
         "full_name": full_name,
         "email": email.strip(),
-        "phone": phone.strip(),
+        "phone": normalized_phone,
         "address": address.strip(),
         "avatar": "",
         "password_hash": password_hash(password),
@@ -73,6 +120,8 @@ def register_user(full_name, username, email, phone, password, address=""):
 
 def authenticate(username, password):
     for user in read_json("users.json", []):
+        if user.get("setup_required") or not user.get("password_hash"):
+            continue
         if (user.get("username", "").lower() == username.lower()
                 and user.get("password_hash") == password_hash(password)):
             return user
@@ -85,8 +134,9 @@ def update_profile(username, full_name, email, phone, address):
         return False, "Please enter your full name."
     if not valid_email(email):
         return False, "Please enter a valid email address."
-    if not valid_phone(phone):
-        return False, "Please enter a valid phone number (10-15 digits)."
+    normalized_phone = normalize_phone(phone)
+    if normalized_phone is None:
+        return False, "Enter a Pakistani mobile number such as 03XXXXXXXXX or +92 3XXXXXXXXX."
     users = read_json("users.json", [])
     for other in users:
         if other.get("username", "").lower() != username.lower() and \
@@ -95,7 +145,7 @@ def update_profile(username, full_name, email, phone, address):
     for user in users:
         if user.get("username", "").lower() == username.lower():
             user.update({"full_name": full_name.strip(), "email": email.strip(),
-                         "phone": phone.strip(), "address": address.strip()})
+                         "phone": normalized_phone, "address": address.strip()})
             write_json("users.json", users)
             return True, "Profile updated."
     return False, "Account not found."
@@ -103,13 +153,17 @@ def update_profile(username, full_name, email, phone, address):
 
 def save_address(username, phone, address):
     """Used by checkout to remember the delivery details."""
+    normalized_phone = normalize_phone(phone)
+    if normalized_phone is None:
+        return False
     users = read_json("users.json", [])
     for user in users:
         if user.get("username", "").lower() == username.lower():
-            user["phone"] = phone.strip()
+            user["phone"] = normalized_phone
             user["address"] = address.strip()
             write_json("users.json", users)
-            return
+            return True
+    return False
 
 
 def change_password(username, current, new):
