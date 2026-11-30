@@ -29,7 +29,7 @@ Streamlit 1.50 or newer is required.
 
 ## Demo account
 
-- Admin: username = `admin` password = `admin` (configured with `CHASE_IT_ADMIN_USERNAME` and `CHASE_IT_ADMIN_PASSWORD` in `.streamlit/secrets.toml`)
+- Admin: username = `admin` password = `admin`
 - User: username = `jdoe` password = `123456`
 
 
