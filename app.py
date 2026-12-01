@@ -159,6 +159,14 @@ def render_navbar(user=None, is_admin=False):
             brand, *slots = st.columns([3] + [1] * len(public_items) + [1], gap="small")
             brand.markdown(ui.brand_html(sub=False), unsafe_allow_html=True)
             for slot, (name, icon) in zip(slots[:-1], public_items):
+                if name == "Account":
+                    with slot.container(key="navbar_you"):
+                        avatar, you = st.columns([0.75, 1.1], gap="small", vertical_alignment="center")
+                        avatar.markdown(ui.avatar_html(user, 30), unsafe_allow_html=True)
+                        you.button("You", key="navbar_You", width="stretch",
+                                   type="primary" if active == name else "tertiary",
+                                   on_click=go, args=(name,))
+                    continue
                 label = f"Cart ({cart_count()})" if name == "My Cart" and cart_count() else (
                     "Cart" if name == "My Cart" else name)
                 slot.button(label, key=f"navbar_{name}", icon=icon, width="stretch",

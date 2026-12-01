@@ -21,7 +21,7 @@
         "discount_amount": 0.0,
         "delivery_fee": 200,
         "total": 5699.0,
-        "status": "Shipped"
+        "status": "Delivered"
     },
     {
         "order_id": 2,

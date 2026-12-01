@@ -56,7 +56,7 @@
         "price": 2199,
         "stock": 25,
         "description": "Fast charging adapter for compatible devices.",
-        "image": "images/USB-C fast charger.png",
+        "image": "images/USB-C Fast charger.png",
         "featured": false
     },
     {
@@ -66,7 +66,7 @@
         "price": 4999,
         "stock": 12,
         "description": "High-capacity portable power for daily use.",
-        "image": "images/Power bank 20000mAh.png",
+        "image": "images/Power Bank 20000mAh.png",
         "featured": false
     },
     {
@@ -96,7 +96,7 @@
         "price": 2499,
         "stock": 21,
         "description": "Adjustable desk light with multiple brightness levels.",
-        "image": "images/LED desk light.png",
+        "image": "images/LED Desk light.png",
         "featured": false
     },
     {
@@ -136,7 +136,7 @@
         "price": 5999,
         "stock": 10,
         "description": "Lightweight sneakers for everyday wear.",
-        "image": "images/Casual sneakers.png",
+        "image": "images/Casual Sneakers.png",
         "featured": false
     },
     {
@@ -156,7 +156,7 @@
         "price": 3499,
         "stock": 11,
         "description": "Simple everyday watch with a timeless design.",
-        "image": "images/Minimal wrist watch.png",
+        "image": "images/Minimal Wrist Watch.png",
         "featured": false
     },
     {
@@ -176,7 +176,7 @@
         "price": 5299,
         "stock": 6,
         "description": "Lightweight zip-up layer for cooler weather.",
-        "image": "images/Zip-up jacket.png",
+        "image": "images/Zip-up Jacket.png",
         "featured": false
     },
     {
@@ -196,7 +196,7 @@
         "price": 2299,
         "stock": 13,
         "description": "Everyday sunglasses with a simple frame.",
-        "image": "images/Classic sunglasses.png",
+        "image": "images/Classic Sunglasses.png",
         "featured": false
     },
     {
@@ -216,7 +216,7 @@
         "price": 699,
         "stock": 45,
         "description": "Everyday ceramic mug with a comfortable handle.",
-        "image": "images/Ceramic coffee mug.png",
+        "image": "images/Ceramic Coffee Mug.png",
         "featured": false
     },
     {
@@ -226,7 +226,7 @@
         "price": 1899,
         "stock": 19,
         "description": "Reusable containers for organised kitchen storage.",
-        "image": "images/Glass storage set.png",
+        "image": "images/Glass Storage Set.png",
         "featured": false
     },
     {
@@ -306,7 +306,7 @@
         "price": 1399,
         "stock": 24,
         "description": "Lightweight daily moisturiser for skin hydration.",
-        "image": "images/Daily moisturiser.png",
+        "image": "images/Daily Moisturiser.png",
         "featured": false
     },
     {
@@ -316,7 +316,7 @@
         "price": 1199,
         "stock": 27,
         "description": "Gentle cleanser for a simple skincare routine.",
-        "image": "images/Gentle face cleanser.png",
+        "image": "images/Gentle Face cleanser.png",
         "featured": false
     },
     {
@@ -416,7 +416,7 @@
         "price": 699,
         "stock": 38,
         "description": "Colourful highlighters for study notes.",
-        "image": "images/Pastel highlighter set.png",
+        "image": "images/Pastel Highlighter set.png",
         "featured": false
     },
     {
@@ -466,7 +466,7 @@
         "price": 1499,
         "stock": 15,
         "description": "Simple accessory for everyday styling.",
-        "image": "images/Minimal pendant necklace.png",
+        "image": "images/Minimal Pendant necklace.png",
         "featured": false
     },
     {

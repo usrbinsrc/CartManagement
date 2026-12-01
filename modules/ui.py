@@ -343,6 +343,31 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 }
 .stApp [class*="st-key-chase_it_nav"] .stButton>button[kind="primary"] * { color:var(--accent_ink) !important; }
 .stApp [class*="st-key-chase_it_nav"] .st-key-navbar_logout button { border-color:var(--orange); }
+.stApp [class*="st-key-navbar_you"] {
+  display:flex; align-items:center; min-height:40px; padding:2px 6px;
+  background:var(--soft); border:1px solid var(--soft); border-radius:10px;
+}
+.stApp [class*="st-key-navbar_you"] [data-testid="stHorizontalBlock"] {
+  align-items:center !important; flex-wrap:nowrap !important; gap:0 !important;
+}
+.stApp [class*="st-key-navbar_you"] [data-testid="stColumn"] { min-width:0 !important; padding:0 !important; }
+.stApp [class*="st-key-navbar_you"] [data-testid="stVerticalBlock"] { gap:0 !important; justify-content:center; }
+.stApp [class*="st-key-navbar_you"] [data-testid="stMarkdown"] { margin:0 !important; padding:0 !important; }
+.stApp [class*="st-key-navbar_you"] [data-testid="stMarkdownContainer"] {
+  display:flex; align-items:center; min-height:34px; margin:0 !important; padding:0 !important;
+}
+.stApp [class*="st-key-navbar_you"] [data-testid="stMarkdownContainer"] > p {
+  display:flex; align-items:center; margin:0 !important; line-height:1;
+}
+.stApp [class*="st-key-navbar_you"] .stButton>button {
+  min-height:34px; padding:0 4px; background:transparent !important; border:0 !important;
+  color:var(--accent_ink) !important; justify-content:flex-start;
+}
+.stApp [class*="st-key-navbar_you"] .stButton>button * { color:var(--accent_ink) !important; }
+.stApp [class*="st-key-navbar_you"] .avatar,
+.stApp [class*="st-key-navbar_you"] .avatar-img { border:1px solid var(--line); vertical-align:middle; }
+.avatar-default { background:var(--soft); color:var(--ink); }
+.avatar-default .material-symbols-rounded { font-size:70%; line-height:1; }
 
 /* ---------- responsive homepage banner ---------- */
 .chase-it-banner, .shop-hero {
@@ -431,8 +456,8 @@ def avatar_html(user, size=38):
     uri = avatar_data_uri(user)
     if uri:
         return f'<img class="avatar-img" src="{uri}" style="width:{size}px;height:{size}px" alt="Profile photo">'
-    name = (user or {}).get("full_name") or (user or {}).get("username", "?")
-    return f'<div class="avatar" style="width:{size}px;height:{size}px;font-size:{int(size * 0.36)}px">{esc(initials(name))}</div>'
+    return (f'<div class="avatar avatar-default" style="width:{size}px;height:{size}px" '
+            'aria-label="Default profile avatar"><span class="material-symbols-rounded">person</span></div>')
 
 
 def stars_html(avg):

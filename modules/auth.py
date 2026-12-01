@@ -1,15 +1,11 @@
 """Account helpers: password hashing, registration, login and profile data."""
 import base64
 import hashlib
-import os
 import re
-import tomllib
 from datetime import datetime
 from io import BytesIO
-from pathlib import Path
 
 import streamlit as st
-from streamlit.errors import StreamlitSecretNotFoundError
 
 from modules.storage import DATA_DIR, read_json, write_json
 
@@ -44,45 +40,28 @@ def normalize_phone(phone):
 
 
 def ensure_admin():
-    """Provision an administrator from environment variables or local Streamlit secrets."""
+    """Ensure the built-in practice-project administrator account exists."""
     users = read_json("users.json", [])
     admin = next((u for u in users if u.get("role") == "admin"), None)
-    try:
-        credentials = st.secrets
-    except StreamlitSecretNotFoundError:
-        credentials = {}
-    if not credentials:
-        secrets_path = Path(__file__).resolve().parent.parent / ".streamlit" / "secrets.toml"
-        if secrets_path.exists():
-            with secrets_path.open("rb") as secrets_file:
-                credentials = tomllib.load(secrets_file)
-    username = os.getenv("CHASE_IT_ADMIN_USERNAME", "").strip() or str(
-        credentials.get("CHASE_IT_ADMIN_USERNAME", "")
-    ).strip()
-    password = os.getenv("CHASE_IT_ADMIN_PASSWORD", "") or str(
-        credentials.get("CHASE_IT_ADMIN_PASSWORD", "")
-    )
-    if admin is not None:
-        if username and password:
-            admin["username"] = username
-            admin["full_name"] = "Store Administrator"
-            admin["password_hash"] = password_hash(password)
-            admin["setup_required"] = False
-            write_json("users.json", users)
-        elif admin.get("password_hash") == password_hash("admin"):
-            admin["password_hash"] = ""
-            admin["setup_required"] = True
-            write_json("users.json", users)
-        return
-    if username and password:
-        users.append({
-            "username": username,
+    if admin is None:
+        if any(user.get("username", "").lower() == "admin" for user in users):
+            raise ValueError("Cannot create the built-in admin account: username 'admin' is already in use.")
+        admin = {
+            "username": "admin",
             "full_name": "Store Administrator",
-            "password_hash": password_hash(password),
+            "password_hash": password_hash("admin"),
             "role": "admin",
             "setup_required": False,
+        }
+        users.append(admin)
+    else:
+        admin.update({
+            "username": "admin",
+            "full_name": "Store Administrator",
+            "password_hash": password_hash("admin"),
+            "setup_required": False,
         })
-        write_json("users.json", users)
+    write_json("users.json", users)
 
 
 def get_user(username):
