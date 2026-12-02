@@ -1,1 +1,12 @@
-[]
+[
+    {
+        "product_id": 1,
+        "username": "jdoe",
+        "name": "John Doe",
+        "rating": 5,
+        "title": "Great value for the price!",
+        "comment": "The sound is crisp and clear for daily music, podcasts, and online classes, and the ear cushions stay comfortable even after a couple of hours of wear. Bluetooth pairing with my phone and laptop was instant, and the battery easily lasts me a few days on a single charge. Definitely worth picking up if you want reliable everyday headphones without spending a fortune.",
+        "verified": true,
+        "date": "2026-12-02 07:25:44"
+    }
+]

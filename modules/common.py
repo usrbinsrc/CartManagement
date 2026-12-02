@@ -15,7 +15,8 @@ from modules.wishlist import toggle_wishlist
 
 STORE_NAME = "CHASE IT"
 DEFAULT_CATEGORIES = ["Electronics", "Fashion", "Home & Kitchen", "Beauty & Personal Care",
-                      "Stationery", "Accessories", "Sports & Outdoors"]
+                      "Stationery", "Accessories", "Sports & Outdoors", "Books & Media",
+                      "Tech Gadgets", "Travel & Luggage"]
 ORDER_STATUSES = ["Processing", "Packed", "Shipped", "Delivered", "Cancelled"]
 SORT_OPTIONS = ["Featured", "Price: low to high", "Price: high to low", "Name: A–Z"]
 PAGE_SIZE = 12
@@ -129,19 +130,48 @@ def cb_restock(product, username):
     notify("Your restock request has been saved. Check back for availability.")
 
 
+def mark_restock_requests_notified(product_id):
+    requests = read_json("notifications.json", [])
+    notified_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    changed = False
+    for request in requests:
+        if request.get("product_id") == product_id and request.get("status") == "Waiting":
+            request["status"] = "Notified"
+            request["notified_at"] = notified_at
+            changed = True
+    if changed:
+        write_json("notifications.json", requests)
+
+
+def restock_alerts_for_user(username):
+    return [request for request in read_json("notifications.json", [])
+            if request.get("username") == username and request.get("status") == "Notified"]
+
+
+def cb_dismiss_restock_alerts(username):
+    requests = read_json("notifications.json", [])
+    changed = False
+    for request in requests:
+        if request.get("username") == username and request.get("status") == "Notified":
+            request["status"] = "Seen"
+            changed = True
+    if changed:
+        write_json("notifications.json", requests)
+
+
 def category_options(products):
     return sorted(set(DEFAULT_CATEGORIES) | {p.get("category", "") for p in products if p.get("category")})
 
 
 # ------------------------------------------------------------------ shared components
-def qty_stepper(key, qty_key, qty, stock):
+def qty_stepper(key, qty_key, qty, stock, disabled=False):
     """Minus / value / plus on one row. Rendered inside a 'qty_' container so CSS keeps it on a single line."""
     with st.container(key=f"qty_row_{key}"):
         minus, value, plus = st.columns([1, 1.3, 1])
-        minus.button("−", key=f"{key}_minus", width="stretch", disabled=qty <= 1, help="Decrease quantity",
+        minus.button("−", key=f"{key}_minus", width="stretch", disabled=disabled or qty <= 1, help="Decrease quantity",
                      on_click=cb_change_qty, args=(qty_key, -1, stock))
         value.markdown(f'<div class="qty">{qty}</div>', unsafe_allow_html=True)
-        plus.button("+", key=f"{key}_plus", width="stretch", disabled=qty >= stock, help="Increase quantity",
+        plus.button("+", key=f"{key}_plus", width="stretch", disabled=disabled or qty >= stock, help="Increase quantity",
                     on_click=cb_change_qty, args=(qty_key, 1, stock))
 
 

@@ -6,8 +6,10 @@ import pandas as pd
 import streamlit as st
 
 from modules import ui
-from modules.common import ORDER_STATUSES, category_options, notify, order_card
-from modules.products import get_products, next_product_id, save_products
+from modules.common import (ORDER_STATUSES, category_options, mark_restock_requests_notified, notify,
+                            order_card)
+from modules.products import (get_products, next_product_id, product_detailed_description,
+                              product_highlights, product_short_description, save_products)
 from modules.reports import orders_dataframe, sales_by_day_chart, top_products_chart
 from modules.reviews import delete_review
 from modules.storage import read_json, write_json
@@ -23,7 +25,7 @@ def show_chart(fig):
 
 
 def page_overview(products, orders):
-    ui.page_header("Store overview", "A quick view of store performance, inventory and recent activity.", "ADMIN")
+    ui.page_header("Store overview", "A quick view of store performance, inventory and recent activity.")
     revenue = sum(float(o.get("total", 0)) for o in orders)
     total_customers = sum(1 for u in read_json("users.json", []) if u.get("role") == "customer")
     low = [p for p in products if 0 < int(p.get("stock", 0)) <= 5]
@@ -88,7 +90,7 @@ def confirm_delete(product):
 
 
 def page_products(products):
-    ui.page_header("Product management", "Add new products, update inventory and maintain the catalogue.", "ADMIN")
+    ui.page_header("Product management", "Add new products, update inventory and maintain the catalogue.")
     categories = category_options(products)
     tab_catalogue, tab_add = st.tabs(["Catalogue", "Add product"])
 
@@ -100,8 +102,9 @@ def page_products(products):
             n3, n4 = st.columns(2)
             price = n3.number_input("Price (PKR)", min_value=1, step=100)
             stock = n4.number_input("Opening stock", min_value=0, step=1)
-            description = st.text_area("Short description")
-            details = st.text_area("Highlights (optional, one per line)", help="Shown as bullet points on the product page.")
+            short_description = st.text_area("Short description")
+            detailed_description = st.text_area("Detailed description")
+            highlights_text = st.text_area("Highlights (optional, one per line)", help="Shown as bullet points on the product page.")
             image_url = st.text_input("Product image URL or path (optional)")
             featured = st.checkbox("Feature this product on the home page")
             submitted = st.form_submit_button("Add product", type="primary")
@@ -111,9 +114,14 @@ def page_products(products):
             elif any(p["name"].lower() == name.strip().lower() for p in products):
                 st.error("A product with this name already exists.")
             else:
+                short_copy = short_description.strip()
+                detailed_copy = detailed_description.strip() or short_copy
+                highlights = [line.strip() for line in highlights_text.splitlines() if line.strip()]
                 products.append({"id": next_product_id(products), "name": name.strip(), "category": category,
-                                 "price": float(price), "stock": int(stock), "description": description.strip(),
-                                 "details": details.strip(), "image": image_url.strip(), "featured": featured})
+                                 "price": float(price), "stock": int(stock),
+                                 "short_description": short_copy, "detailed_description": detailed_copy,
+                                 "highlights": highlights, "description": short_copy,
+                                 "details": "\n".join(highlights), "image": image_url.strip(), "featured": featured})
                 save_products(products)
                 st.session_state.product_table_version += 1
                 notify("Product added to catalogue.")
@@ -143,8 +151,9 @@ def page_products(products):
                 e3, e4 = st.columns(2)
                 edit_price = e3.number_input("Price", min_value=1.0, value=float(selected["price"]), step=100.0)
                 edit_stock = e4.number_input("Stock", min_value=0, value=int(selected["stock"]), step=1)
-                edit_description = st.text_area("Short description", value=selected.get("description", ""))
-                edit_details = st.text_area("Highlights (one per line)", value=selected.get("details", ""))
+                edit_short_description = st.text_area("Short description", value=product_short_description(selected))
+                edit_detailed_description = st.text_area("Detailed description", value=product_detailed_description(selected))
+                edit_highlights = st.text_area("Highlights (one per line)", value="\n".join(product_highlights(selected)))
                 edit_image = st.text_input("Image URL or path", value=selected.get("image", ""))
                 edit_featured = st.checkbox("Featured product", value=selected.get("featured", False))
                 save = st.form_submit_button("Save product changes", type="primary")
@@ -155,10 +164,18 @@ def page_products(products):
                 elif clash:
                     st.error("Another product already uses this name.")
                 else:
+                    restocked = int(selected.get("stock", 0)) == 0 and int(edit_stock) > 0
+                    short_copy = edit_short_description.strip()
+                    detailed_copy = edit_detailed_description.strip() or short_copy
+                    highlights = [line.strip() for line in edit_highlights.splitlines() if line.strip()]
                     selected.update({"name": edit_name.strip(), "category": edit_category, "price": float(edit_price),
-                                     "stock": int(edit_stock), "description": edit_description.strip(),
-                                     "details": edit_details.strip(), "image": edit_image.strip(), "featured": edit_featured})
+                                     "stock": int(edit_stock), "short_description": short_copy,
+                                     "detailed_description": detailed_copy, "highlights": highlights,
+                                     "description": short_copy, "details": "\n".join(highlights),
+                                     "image": edit_image.strip(), "featured": edit_featured})
                     save_products(products)
+                    if restocked:
+                        mark_restock_requests_notified(selected["id"])
                     st.session_state.product_table_version += 1
                     notify("Product details updated.")
                     st.rerun()
@@ -167,7 +184,7 @@ def page_products(products):
 
 
 def page_admin_orders(orders):
-    ui.page_header("Order management", "Review customer orders and update their status.", "ADMIN")
+    ui.page_header("Order management", "Review customer orders and update their status.")
     if not orders:
         st.info("No customer orders have been placed yet.")
         return
@@ -190,7 +207,7 @@ def page_admin_orders(orders):
 
 
 def page_discounts(discounts):
-    ui.page_header("Discount management", "Create promo codes and switch them on or off.", "ADMIN")
+    ui.page_header("Discount management", "Create promo codes and switch them on or off.")
     left, right = st.columns([1.4, 1], gap="large")
     with left:
         st.markdown("#### Current codes")
@@ -229,7 +246,7 @@ def page_discounts(discounts):
 
 
 def page_reviews(products):
-    ui.page_header("Review moderation", "Read customer reviews and remove anything inappropriate.", "ADMIN")
+    ui.page_header("Review moderation", "Read customer reviews and remove anything inappropriate.")
     reviews = sorted(read_json("reviews.json", []), key=lambda r: r.get("date", ""), reverse=True)
     if not reviews:
         st.info("No customer reviews yet.")

@@ -192,6 +192,11 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 /* ---------- product grid: wraps by available width, so text is never squeezed ---------- */
 .stApp [class*="st-key-pgrid_"] [data-testid="stHorizontalBlock"] { display:grid !important; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem !important; }
 .stApp [class*="st-key-pgrid_"] [data-testid="stColumn"] { width:auto !important; min-width:0 !important; flex:none !important; }
+.stApp [class*="st-key-product_actions_"] [data-testid="stHorizontalBlock"] { display:flex !important; flex-wrap:nowrap !important; gap:.45rem !important; align-items:center !important; }
+.stApp [class*="st-key-product_actions_"] [data-testid="stColumn"] { width:auto !important; min-width:0 !important; flex:1 1 0% !important; }
+.stApp [class*="st-key-product_actions_"] [data-testid="stColumn"]:first-child { flex:4 1 0% !important; }
+.stApp [class*="st-key-product_actions_"] [data-testid="stColumn"]:last-child { flex:1 1 0% !important; }
+.stApp [class*="st-key-product_actions_"] .stButton>button, .stApp [class*="st-key-product_actions_"] .stButton>button p { white-space:nowrap !important; }
 .stApp [class*="st-key-pgrid_"] [class*="st-key-card_"] { min-height:520px; display:flex; flex-direction:column; }
 .product-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1rem; line-height:1.35; min-height:2.7rem; margin-top:8px; color:var(--ink); overflow-wrap:anywhere; }
 .product-price { font-size:1.08rem; font-weight:750; color:var(--ink); border-left:3px solid var(--orange); padding-left:.45rem; margin:.2rem 0 .35rem; }
@@ -343,6 +348,20 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 }
 .stApp [class*="st-key-chase_it_nav"] .stButton>button[kind="primary"] * { color:var(--accent_ink) !important; }
 .stApp [class*="st-key-chase_it_nav"] .st-key-navbar_logout button { border-color:var(--orange); }
+.stApp [class*="st-key-chase_it_nav"] .st-key-navbar_logout .stButton>button {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  gap:6px !important; line-height:1 !important;
+}
+.stApp [class*="st-key-chase_it_nav"] .st-key-navbar_logout .stButton>button > div {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  gap:6px !important; line-height:1 !important;
+}
+.stApp [class*="st-key-chase_it_nav"] .st-key-navbar_logout .stButton>button p {
+  display:inline-flex; align-items:center; margin:0 !important; line-height:1 !important;
+}
+.stApp [class*="st-key-chase_it_nav"] .st-key-navbar_logout [data-testid="stIconMaterial"] {
+  display:inline-flex; align-items:center; line-height:1 !important;
+}
 .stApp [class*="st-key-navbar_you"] {
   display:flex; align-items:center; min-height:40px; padding:2px 6px;
   background:var(--soft); border:1px solid var(--soft); border-radius:10px;
@@ -369,19 +388,17 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 .avatar-default { background:var(--soft); color:var(--ink); }
 .avatar-default .material-symbols-rounded { font-size:70%; line-height:1; }
 
-/* ---------- responsive homepage banner ---------- */
-.chase-it-banner, .shop-hero {
-  min-height:200px; padding:34px 38px;
+/* ---------- homepage banner ---------- */
+.chase-it-banner {
+  min-height:168px; padding:24px 32px;
   background:var(--ink); border:1px solid var(--accent);
   border-radius:12px;
   display:flex; flex-direction:column; justify-content:center; align-items:center;
   width:100%; box-sizing:border-box; text-align:center;
 }
-.chase-it-banner::before, .shop-hero::before { content:""; display:block; width:44px; height:4px; background:var(--orange); border-radius:4px; margin-bottom:12px; }
-.chase-it-banner .eyebrow, .chase-it-banner h1, .chase-it-banner p,
-.shop-hero .eyebrow, .shop-hero h1, .shop-hero p { color:var(--bg) !important; text-align:center; }
-.chase-it-banner h1, .shop-hero h1 { width:100%; font-size:2.15rem !important; line-height:1.12 !important; margin:8px 0 12px !important; }
-.chase-it-banner p, .shop-hero p { max-width:560px; color:var(--ink2); margin:0; }
+.chase-it-banner h1, .chase-it-banner p { color:var(--bg) !important; text-align:center; }
+.chase-it-banner h1 { width:100%; font-size:2.15rem !important; line-height:1.12 !important; margin:0 0 10px !important; }
+.chase-it-banner p { max-width:560px; color:var(--ink2); margin:0; }
 .stApp [class*="st-key-home_actions"] { margin-top:1.5rem; }
 
 /* ---------- equal product cards ---------- */
@@ -402,7 +419,7 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 .product-meta { height:1.1rem; }
 .rating-line { height:1.3rem; }
 .product-price { height:1.6rem; }
-.product-desc { height:2.25rem; min-height:2.25rem; }
+.product-desc { height:44px; min-height:44px; max-height:44px; flex:0 0 44px; box-sizing:border-box; overflow:hidden; }
 .cat-tile { min-height:132px; }
 .stApp [data-testid="stTextInputRootElement"], [data-testid="stNumberInputContainer"], [data-testid="stTextAreaRootElement"] {
   background:var(--field) !important; border-color:var(--line) !important;
@@ -417,7 +434,7 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
   .pd-title { font-size:1.5rem; }
   .stApp [class*="st-key-chase_it_nav"] { margin:-2.2rem -1rem 16px; }
   .stApp [class*="st-key-chase_it_nav"] [data-testid="stHorizontalBlock"] { flex-wrap:wrap !important; }
-  .chase-it-banner, .shop-hero { min-height:220px; padding:26px; }
+  .chase-it-banner { min-height:156px; padding:22px; }
 }
 @media (max-width:640px) {
   .stApp [class*="st-key-chase_it_nav"] .stButton>button { padding-left:.45rem; padding-right:.45rem; }

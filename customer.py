@@ -6,9 +6,10 @@ from modules.auth import (change_password, get_user, normalize_phone, remove_ava
                           update_profile, valid_phone)
 from modules.checkout import DELIVERY_FEE, calculate_bill, place_order
 from modules.common import (PAGE_SIZE, SORT_OPTIONS, cart_count, cb_add_to_cart, cb_cart_quantity, cb_clear_cart,
-                            cb_remove_item, cb_restock, cb_toggle_wishlist, go, items_table, notify, order_card, product_by_id,
-                            qty_stepper)
-from modules.products import get_products
+                            cb_dismiss_restock_alerts, cb_remove_item, cb_restock, cb_toggle_wishlist, go,
+                            items_table, notify, order_card, product_by_id, qty_stepper, restock_alerts_for_user)
+from modules.products import (get_products, product_detailed_description, product_highlights,
+                              product_short_description)
 from modules.receipt import create_receipt_pdf
 from modules.reviews import delete_review, has_purchased, product_reviews, rating_map, rating_summary, save_review
 from modules.ui import esc, money
@@ -47,6 +48,13 @@ def cb_clear_search():
     st.session_state.shop_search = ""
 
 
+def cb_notify_and_wishlist(product, username):
+    pid = product["id"]
+    if pid not in st.session_state.wishlist:
+        cb_toggle_wishlist(pid, product["name"])
+    cb_restock(product, username)
+
+
 # ------------------------------------------------------------------ product cards & grids
 def product_card(p, prefix, ratings):
     pid, stock = p["id"], int(p.get("stock", 0))
@@ -59,18 +67,23 @@ def product_card(p, prefix, ratings):
             f'<div class="product-title">{esc(p["name"])}</div><div class="product-meta">{esc(p["category"])}</div>'
             f'<div class="rating-line">{rating_html}</div>'
             f'<div class="product-price">{money(p["price"])}</div>{ui.stock_label(stock)}'
-            f'<div class="product-desc">{esc(p.get("description", ""))}</div>', unsafe_allow_html=True)
-        st.button("View details", key=f"{prefix}_view_{pid}", width="stretch", icon=":material/visibility:",
-                  on_click=go, args=("Product",), kwargs={"product_id": pid})
+            f'<div class="product-desc">{esc(product_short_description(p))}</div>', unsafe_allow_html=True)
         saved = pid in st.session_state.wishlist
-        if st.session_state.user is None:
-            st.button("Login to save", key=f"{prefix}_wish_{pid}", width="stretch",
-                      icon=":material/favorite:", on_click=go, args=("Authentication",))
-        else:
-            st.button("Remove from wishlist" if saved else "Save to wishlist",
-                      key=f"{prefix}_wish_{pid}", width="stretch", icon=":material/favorite:",
-                      on_click=cb_toggle_wishlist, args=(pid, p["name"]))
         if stock > 0:
+            with st.container(key=f"product_actions_{prefix}_{pid}"):
+                details_col, wishlist_col = st.columns([4, 1], vertical_alignment="center")
+                details_col.button("View details", key=f"{prefix}_view_{pid}", width="stretch",
+                                   icon=":material/visibility:", on_click=go, args=("Product",),
+                                   kwargs={"product_id": pid})
+                if st.session_state.user is None:
+                    wishlist_col.button("♥" if saved else "♡", key=f"{prefix}_wish_{pid}",
+                                        width="stretch", help="Log in to save this item",
+                                        on_click=go, args=("Authentication",))
+                else:
+                    wishlist_col.button("♥" if saved else "♡", key=f"{prefix}_wish_{pid}",
+                                        width="stretch", help="Remove from wishlist" if saved else "Add to wishlist",
+                                        on_click=cb_toggle_wishlist, args=(pid, p["name"]))
+
             qty_key = f"qty_{pid}"
             st.session_state[qty_key] = max(1, min(stock, int(st.session_state.get(qty_key, 1))))
             qty = st.session_state[qty_key]
@@ -80,15 +93,25 @@ def product_card(p, prefix, ratings):
                 st.button("Login to add", key=f"{prefix}_add_{pid}", type="primary", width="stretch",
                           icon=":material/login:", on_click=go, args=("Authentication",))
             else:
-                st.button("Add to cart", key=f"{prefix}_add_{pid}", type="primary", width="stretch", icon=":material/add_shopping_cart:",
-                          on_click=cb_add_to_cart, args=(pid, qty_key, stock, p["name"]))
+                st.button("Add to cart", key=f"{prefix}_add_{pid}", type="primary", width="stretch",
+                          icon=":material/add_shopping_cart:", on_click=cb_add_to_cart,
+                          args=(pid, qty_key, stock, p["name"]))
         else:
+            with st.columns(1)[0]:
+                st.button("View details", key=f"{prefix}_view_{pid}", width="stretch",
+                          icon=":material/visibility:", on_click=go, args=("Product",),
+                          kwargs={"product_id": pid})
+            st.markdown('<div class="incart">&nbsp;</div>', unsafe_allow_html=True)
+            qty_key = f"qty_{pid}"
+            st.session_state[qty_key] = 0
+            qty_stepper(f"{prefix}_{pid}", qty_key, 0, stock, disabled=True)
             if st.session_state.user is None:
-                st.button("Login to request restock", key=f"{prefix}_notify_{pid}", width="stretch",
-                          icon=":material/login:", on_click=go, args=("Authentication",))
+                st.button("🔔 Notify Me (Add to Wishlist)", key=f"{prefix}_notify_{pid}",
+                          width="stretch", on_click=go, args=("Authentication",))
             else:
-                st.button("Request restock alert", key=f"{prefix}_notify_{pid}", width="stretch", icon=":material/notifications:",
-                          on_click=cb_restock, args=(p, st.session_state.user["username"]))
+                st.button("🔔 Notify Me (Add to Wishlist)", key=f"{prefix}_notify_{pid}",
+                          width="stretch", on_click=cb_notify_and_wishlist,
+                          args=(p, st.session_state.user["username"]))
 
 
 def product_grid(items, prefix):
@@ -103,8 +126,7 @@ def product_grid(items, prefix):
 
 # ------------------------------------------------------------------ home & shop
 def page_home(user, products):
-    st.markdown('<div class="chase-it-banner"><div class="eyebrow">CHASE IT marketplace</div>'
-                '<h1>Everyday finds, all in one place.</h1>'
+    st.markdown('<div class="chase-it-banner"><h1>CHASE IT - GET IT</h1>'
                 '<p>Explore practical essentials for work, home and travel.</p></div>',
                 unsafe_allow_html=True)
     with st.container(key="home_actions"):
@@ -129,7 +151,7 @@ def page_home(user, products):
             for col, cat in zip(cols, cats[start:start + 4]):
                 with col:
                     count = sum(1 for p in products if p["category"] == cat)
-                    st.markdown(f'<div class="cat-tile"><div class="eyebrow">CATEGORY</div><b>{esc(cat)}</b>'
+                    st.markdown(f'<div class="cat-tile"><b>{esc(cat)}</b>'
                                 f'<div class="small-note">{count} products</div></div>', unsafe_allow_html=True)
                     st.button("Browse", key=f"cat_{cat}", icon=":material/arrow_forward:", width="stretch",
                               on_click=go, args=("Shop",), kwargs={"shop_category": cat, "shop_search": ""})
@@ -141,14 +163,11 @@ def page_home(user, products):
 
 
 def page_shop(user, products):
-    st.markdown('<div class="shop-hero"><div class="eyebrow">SHOP NOW</div>'
-                '<h1>CHASE IT - GET IT</h1>'
-                '<p>Explore the catalogue and add your favourites to the cart.</p></div>',
-                unsafe_allow_html=True)
+    ui.page_header("Shop", "Explore the catalogue and add your favourites to the cart.")
     categories = ["All"] + sorted(set(p["category"] for p in products))
     if st.session_state.shop_category not in categories:
         st.session_state.shop_category = "All"
-    chosen = st.pills("Category", categories, key="shop_category")
+    chosen = st.pills("Category", categories, key="shop_category", label_visibility="collapsed")
     category = chosen or "All"
     sort = st.session_state.shop_sort
     search = st.session_state.shop_search.strip()
@@ -156,7 +175,7 @@ def page_shop(user, products):
     shown = products[:]
     if search:
         q = search.lower()
-        shown = [p for p in shown if q in p["name"].lower() or q in p.get("description", "").lower() or q in p["category"].lower()]
+        shown = [p for p in shown if q in p["name"].lower() or q in product_short_description(p).lower() or q in p["category"].lower()]
     if category != "All":
         shown = [p for p in shown if p["category"] == category]
     if sort == "Price: low to high":
@@ -265,7 +284,7 @@ def page_product(user, products, orders):
         st.markdown(f'<span class="pill pill-info">{esc(product["category"])}</span>'
                     f'<div class="pd-title">{esc(product["name"])}</div><div>{rating_html}</div>'
                     f'<div class="pd-price">{money(product["price"])}</div>{ui.stock_label(stock)}'
-                    f'<p style="margin-top:14px;line-height:1.6">{esc(product.get("description", ""))}</p>'
+                    f'<p style="margin-top:14px;line-height:1.6">{esc(product_short_description(product))}</p>'
                     f'<div class="small-note">Delivery fee {money(DELIVERY_FEE)} per order</div>', unsafe_allow_html=True)
         st.write("")
         if stock > 0:
@@ -291,8 +310,8 @@ def page_product(user, products, orders):
 
     tab_desc, tab_specs, tab_reviews = st.tabs(["Description", "Details", f"Reviews ({count})"])
     with tab_desc:
-        st.markdown(f'<p style="line-height:1.7">{esc(product.get("description", "No description available."))}</p>', unsafe_allow_html=True)
-        highlights = [line.strip() for line in str(product.get("details", "")).splitlines() if line.strip()]
+        st.markdown(f'<p style="line-height:1.7">{esc(product_detailed_description(product) or "No description available.")}</p>', unsafe_allow_html=True)
+        highlights = product_highlights(product)
         if highlights:
             st.markdown("#### Highlights")
             st.markdown('<ul class="hl-list">' + "".join(f"<li>{esc(h)}</li>" for h in highlights) + "</ul>", unsafe_allow_html=True)
@@ -467,8 +486,7 @@ def page_cart(user, products):
         step = st.session_state.checkout_step = "cart"
 
     ui.page_header("Order confirmed" if step == "done" else ("Checkout" if step == "checkout" else "Your shopping cart"),
-                   "" if step == "done" else ("Confirm your delivery details and place your order." if step == "checkout" else "Review your items before checking out."),
-                   "MY CART")
+                   "" if step == "done" else ("Confirm your delivery details and place your order." if step == "checkout" else "Review your items before checking out."))
     ui.stepper(step)
     if step == "done":
         render_confirmation()
@@ -492,7 +510,7 @@ def page_cart(user, products):
 
 # ------------------------------------------------------------------ orders & account
 def page_wishlist(user, products):
-    ui.page_header("Your wishlist", "Products saved for later.", "MY WISHLIST")
+    ui.page_header("Your wishlist", "Products saved for later.")
     wishlist = st.session_state.wishlist
     items = [p for p in products if p["id"] in wishlist]
     if not items:
@@ -503,7 +521,7 @@ def page_wishlist(user, products):
 
 
 def page_orders(user, orders):
-    ui.page_header("Your orders", "Track your purchases and download receipts.", "MY ORDERS")
+    ui.page_header("Your orders", "Track your purchases and download receipts.")
     mine = [o for o in orders if o.get("username") == user["username"]]
     if not mine:
         with ui.card("orders_empty"):
@@ -522,7 +540,7 @@ def page_orders(user, orders):
 
 def page_account(user, orders):
     user = get_user(user["username"]) or user
-    ui.page_header("My account", "Your profile, contact details and shopping summary.", "ACCOUNT")
+    ui.page_header("My account", "Your profile, contact details and shopping summary.")
     display = user.get("full_name") or user["username"]
     mine = [o for o in orders if o.get("username") == user["username"]]
     since = user.get("created_at", "")[:10]
@@ -604,6 +622,15 @@ def page_account(user, orders):
 
 
 def render(page, user, products, orders):
+    if user is not None:
+        alerts = restock_alerts_for_user(user["username"])
+        if alerts:
+            names = list(dict.fromkeys(request.get("product_name") or "An item" for request in alerts))
+            alert_col, dismiss_col = st.columns([5, 1], vertical_alignment="center")
+            alert_col.success(f"Back in stock: {', '.join(names)}")
+            dismiss_col.button("Dismiss", key=f"dismiss_restock_alerts_{user['username']}",
+                               on_click=cb_dismiss_restock_alerts, args=(user["username"],))
+
     if page == "Home":
         page_home(user, products)
     elif page == "Shop":

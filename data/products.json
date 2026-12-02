@@ -7,7 +7,15 @@
         "stock": 16,
         "description": "Comfortable wireless headphones with clear everyday sound.",
         "image": "images/Wireless bluetooth headphone.png",
-        "featured": true
+        "featured": true,
+        "short_description": "Comfortable wireless headphones with clear everyday sound.",
+        "detailed_description": "The padded ear cups and wireless design make these headphones comfortable for everyday listening. Use them with a compatible phone, tablet, or computer at home or on the move.",
+        "highlights": [
+            "Wireless listening with compatible devices",
+            "Padded ear cups for comfortable wear",
+            "Suitable for music, video, and calls"
+        ],
+        "details": "Wireless listening with compatible devices\nPadded ear cups for comfortable wear\nSuitable for music, video, and calls"
     },
     {
         "id": 2,
@@ -17,7 +25,15 @@
         "stock": 14,
         "description": "Compact speaker for music at home or on the go.",
         "image": "images/Portable bluetooth speaker.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Compact speaker for music at home or on the go.",
+        "detailed_description": "Take music or podcasts from room to room with this compact Bluetooth speaker. Its portable size suits a desk, kitchen counter, or weekend outing, and it pairs with compatible devices for wireless playback.",
+        "highlights": [
+            "Bluetooth audio from compatible devices",
+            "Compact format for home or travel",
+            "Useful for music, podcasts, and spoken audio"
+        ],
+        "details": "Bluetooth audio from compatible devices\nCompact format for home or travel\nUseful for music, podcasts, and spoken audio"
     },
     {
         "id": 3,
@@ -27,7 +43,15 @@
         "stock": 9,
         "description": "Smart watch with activity tracking and notifications.",
         "image": "images/Smart watch.png",
-        "featured": true
+        "featured": true,
+        "short_description": "Smart watch with activity tracking and notifications.",
+        "detailed_description": "Keep everyday activity information and phone notifications close at hand with this smart watch. Its wrist-worn format is convenient for checking updates during a walk, workout, or busy day.",
+        "highlights": [
+            "Activity tracking for daily routines",
+            "Phone notifications on your wrist",
+            "Designed for everyday wear"
+        ],
+        "details": "Activity tracking for daily routines\nPhone notifications on your wrist\nDesigned for everyday wear"
     },
     {
         "id": 4,
@@ -37,7 +61,15 @@
         "stock": 30,
         "description": "Ergonomic wireless mouse for work and study.",
         "image": "images/Wireless mouse.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Ergonomic wireless mouse for work and study.",
+        "detailed_description": "This ergonomic wireless mouse gives a desk setup a comfortable, uncluttered feel. Pair it with a compatible computer for everyday navigation, study, and office tasks.",
+        "highlights": [
+            "Wireless desktop navigation",
+            "Ergonomic shape for everyday use",
+            "Suitable for work, study, and browsing"
+        ],
+        "details": "Wireless desktop navigation\nErgonomic shape for everyday use\nSuitable for work, study, and browsing"
     },
     {
         "id": 5,
@@ -47,7 +79,15 @@
         "stock": 8,
         "description": "Responsive keyboard with a clean compact layout.",
         "image": "images/Mechanical keyboard.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Responsive keyboard with a clean compact layout.",
+        "detailed_description": "A responsive mechanical keyboard offers a satisfying feel for extended typing sessions. Its compact layout helps keep a desk organized while supporting writing, study, and compatible computer use.",
+        "highlights": [
+            "Mechanical key switches for responsive typing",
+            "Compact layout for a tidy desk",
+            "Useful for writing, work, and study"
+        ],
+        "details": "Mechanical key switches for responsive typing\nCompact layout for a tidy desk\nUseful for writing, work, and study"
     },
     {
         "id": 6,
@@ -57,7 +97,15 @@
         "stock": 25,
         "description": "Fast charging adapter for compatible devices.",
         "image": "images/USB-C Fast charger.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Fast charging adapter for compatible devices.",
+        "detailed_description": "Charge compatible devices with this USB-C fast charger at home, at work, or while travelling. Check your device and cable specifications to confirm supported charging speeds before use.",
+        "highlights": [
+            "USB-C charging connection",
+            "Compact adapter for everyday carry",
+            "Charging speed depends on connected device and cable"
+        ],
+        "details": "USB-C charging connection\nCompact adapter for everyday carry\nCharging speed depends on connected device and cable"
     },
     {
         "id": 7,
@@ -67,7 +115,15 @@
         "stock": 12,
         "description": "High-capacity portable power for daily use.",
         "image": "images/Power Bank 20000mAh.png",
-        "featured": false
+        "featured": false,
+        "short_description": "High-capacity portable power for daily use.",
+        "detailed_description": "This 20000mAh power bank provides portable power for compatible devices when a wall outlet is not nearby. Its high-capacity format is useful for commuting and longer days out; charging performance varies by device and cable.",
+        "highlights": [
+            "20000mAh rated capacity",
+            "Portable backup power for compatible devices",
+            "Useful for commutes and travel"
+        ],
+        "details": "20000mAh rated capacity\nPortable backup power for compatible devices\nUseful for commutes and travel"
     },
     {
         "id": 8,
@@ -77,7 +133,15 @@
         "stock": 16,
         "description": "Adjustable stand for a more comfortable desk setup.",
         "image": "images/Laptop stand.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Adjustable stand for a more comfortable desk setup.",
+        "detailed_description": "Adjust the position of a laptop with this stand to make a desk setup more comfortable. The raised platform leaves space beneath the computer for accessories and helps create a more organized work area.",
+        "highlights": [
+            "Adjustable laptop positioning",
+            "Helps free desk space beneath the device",
+            "Suitable for home, office, or study desks"
+        ],
+        "details": "Adjustable laptop positioning\nHelps free desk space beneath the device\nSuitable for home, office, or study desks"
     },
     {
         "id": 9,
@@ -87,7 +151,15 @@
         "stock": 7,
         "description": "Full HD webcam for online classes and meetings.",
         "image": "images/Webcam 1080p.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Full HD webcam for online classes and meetings.",
+        "detailed_description": "Join online classes and meetings with this 1080p webcam. Connect it to a compatible computer for clear Full HD video, and position it to frame your workspace before a call.",
+        "highlights": [
+            "Full HD 1080p video",
+            "For compatible computers and video-call apps",
+            "Useful for classes, meetings, and calls"
+        ],
+        "details": "Full HD 1080p video\nFor compatible computers and video-call apps\nUseful for classes, meetings, and calls"
     },
     {
         "id": 10,
@@ -97,7 +169,15 @@
         "stock": 21,
         "description": "Adjustable desk light with multiple brightness levels.",
         "image": "images/LED Desk light.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Adjustable desk light with multiple brightness levels.",
+        "detailed_description": "Direct light where it is needed with this adjustable LED desk light. Multiple brightness levels make it useful for reading, writing, and other focused tasks throughout the day.",
+        "highlights": [
+            "Adjustable light direction",
+            "Multiple brightness levels",
+            "Suitable for reading and desk work"
+        ],
+        "details": "Adjustable light direction\nMultiple brightness levels\nSuitable for reading and desk work"
     },
     {
         "id": 11,
@@ -107,7 +187,15 @@
         "stock": 35,
         "description": "Soft cotton everyday T-shirt.",
         "image": "images/Classic cotton T-shirt.png",
-        "featured": true
+        "featured": true,
+        "short_description": "Soft cotton everyday T-shirt.",
+        "detailed_description": "This classic cotton T-shirt is an easy layer for relaxed days and everyday outfits. Its simple shape pairs with jeans, shorts, or other casual pieces and can be worn on its own or under a jacket.",
+        "highlights": [
+            "Cotton everyday T-shirt",
+            "Classic short-sleeve styling",
+            "Easy to pair with casual clothing"
+        ],
+        "details": "Cotton everyday T-shirt\nClassic short-sleeve styling\nEasy to pair with casual clothing"
     },
     {
         "id": 12,
@@ -117,7 +205,15 @@
         "stock": 15,
         "description": "Comfortable fleece hoodie for relaxed days.",
         "image": "images/Oversized hoodie.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Comfortable fleece hoodie for relaxed days.",
+        "detailed_description": "A soft fleece feel and relaxed oversized cut make this hoodie a comfortable layer for cool days. Wear it at home, on a casual outing, or over a T-shirt when the weather turns chilly.",
+        "highlights": [
+            "Relaxed oversized fit",
+            "Soft fleece fabric",
+            "Useful as a casual cool-weather layer"
+        ],
+        "details": "Relaxed oversized fit\nSoft fleece fabric\nUseful as a casual cool-weather layer"
     },
     {
         "id": 13,
@@ -127,7 +223,15 @@
         "stock": 12,
         "description": "Versatile denim jeans with a classic fit.",
         "image": "images/Denim jeans.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Versatile denim jeans with a classic fit.",
+        "detailed_description": "These everyday denim jeans offer a versatile base for casual outfits. The classic fit works with T-shirts, shirts, and light layers for daily wear across different seasons.",
+        "highlights": [
+            "Classic denim styling",
+            "Versatile everyday fit",
+            "Pairs easily with casual tops and footwear"
+        ],
+        "details": "Classic denim styling\nVersatile everyday fit\nPairs easily with casual tops and footwear"
     },
     {
         "id": 14,
@@ -137,7 +241,15 @@
         "stock": 10,
         "description": "Lightweight sneakers for everyday wear.",
         "image": "images/Casual Sneakers.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Lightweight sneakers for everyday wear.",
+        "detailed_description": "Lightweight construction makes these sneakers suitable for daily errands, commuting, and casual walks. Their simple style pairs easily with jeans, joggers, and other everyday clothing.",
+        "highlights": [
+            "Lightweight everyday footwear",
+            "Casual design for versatile outfits",
+            "Suitable for errands and daily walks"
+        ],
+        "details": "Lightweight everyday footwear\nCasual design for versatile outfits\nSuitable for errands and daily walks"
     },
     {
         "id": 15,
@@ -147,7 +259,15 @@
         "stock": 28,
         "description": "Reusable tote bag for books and daily essentials.",
         "image": "images/Canvas tote bag.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Reusable tote bag for books and daily essentials.",
+        "detailed_description": "Carry books, groceries, or daily essentials in this reusable canvas tote. The open-top design keeps items easy to reach, while the simple fabric style works for errands, classes, and casual outings.",
+        "highlights": [
+            "Reusable canvas construction",
+            "Room for books and everyday essentials",
+            "Convenient carry for errands and classes"
+        ],
+        "details": "Reusable canvas construction\nRoom for books and everyday essentials\nConvenient carry for errands and classes"
     },
     {
         "id": 16,
@@ -157,7 +277,15 @@
         "stock": 11,
         "description": "Simple everyday watch with a timeless design.",
         "image": "images/Minimal Wrist Watch.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Simple everyday watch with a timeless design.",
+        "detailed_description": "This minimal wrist watch brings a clean, timeless look to everyday outfits. Wear it as a practical timepiece for work or casual occasions, or pair it with other simple accessories.",
+        "highlights": [
+            "Minimal everyday design",
+            "Easy to pair with casual or smart-casual clothing",
+            "A practical accessory for daily wear"
+        ],
+        "details": "Minimal everyday design\nEasy to pair with casual or smart-casual clothing\nA practical accessory for daily wear"
     },
     {
         "id": 17,
@@ -167,7 +295,15 @@
         "stock": 20,
         "description": "Adjustable cap for casual outfits.",
         "image": "images/Baseball cap.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Adjustable cap for casual outfits.",
+        "detailed_description": "Adjust the back closure of this baseball cap for a comfortable fit. It adds a casual finishing touch to everyday clothing and provides a useful brim for bright outdoor days.",
+        "highlights": [
+            "Adjustable fit",
+            "Classic baseball-cap silhouette",
+            "Useful for casual outdoor wear"
+        ],
+        "details": "Adjustable fit\nClassic baseball-cap silhouette\nUseful for casual outdoor wear"
     },
     {
         "id": 18,
@@ -177,7 +313,15 @@
         "stock": 6,
         "description": "Lightweight zip-up layer for cooler weather.",
         "image": "images/Zip-up Jacket.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Lightweight zip-up layer for cooler weather.",
+        "detailed_description": "This lightweight zip-up jacket is an easy layer for changeable weather. Wear it over a T-shirt or sweater for commuting, walks, and other everyday activities.",
+        "highlights": [
+            "Lightweight outer layer",
+            "Full zip for easy on and off",
+            "Suitable for cooler days and travel"
+        ],
+        "details": "Lightweight outer layer\nFull zip for easy on and off\nSuitable for cooler days and travel"
     },
     {
         "id": 19,
@@ -187,7 +331,15 @@
         "stock": 17,
         "description": "Organised wallet for cards and travel documents.",
         "image": "images/Travel wallet.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Organised wallet for cards and travel documents.",
+        "detailed_description": "Keep cards and travel documents together in this organized wallet. Its compact format fits easily into a pocket or bag, helping keep important essentials accessible while commuting or travelling.",
+        "highlights": [
+            "Dedicated organization for cards and documents",
+            "Compact everyday carry",
+            "Useful for commuting and travel"
+        ],
+        "details": "Dedicated organization for cards and documents\nCompact everyday carry\nUseful for commuting and travel"
     },
     {
         "id": 20,
@@ -197,7 +349,15 @@
         "stock": 13,
         "description": "Everyday sunglasses with a simple frame.",
         "image": "images/Classic Sunglasses.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Everyday sunglasses with a simple frame.",
+        "detailed_description": "A simple frame makes these sunglasses easy to wear with everyday outfits. Take them along for outdoor errands and bright days, and check the product labeling for lens protection details.",
+        "highlights": [
+            "Classic everyday frame",
+            "Easy to pair with casual clothing",
+            "For outdoor use in bright conditions"
+        ],
+        "details": "Classic everyday frame\nEasy to pair with casual clothing\nFor outdoor use in bright conditions"
     },
     {
         "id": 21,
@@ -207,7 +367,15 @@
         "stock": 40,
         "description": "Reusable insulated bottle for hot and cold drinks.",
         "image": "images/Insulated Water bottle.png",
-        "featured": true
+        "featured": true,
+        "short_description": "Reusable insulated bottle for hot and cold drinks.",
+        "detailed_description": "Carry hot or cold drinks in this reusable insulated bottle. Its portable shape is convenient for work, study, exercise, and day trips; close the lid securely before placing it in a bag.",
+        "highlights": [
+            "Reusable insulated drink container",
+            "For hot and cold beverages",
+            "Portable for work, exercise, and travel"
+        ],
+        "details": "Reusable insulated drink container\nFor hot and cold beverages\nPortable for work, exercise, and travel"
     },
     {
         "id": 22,
@@ -217,7 +385,15 @@
         "stock": 45,
         "description": "Everyday ceramic mug with a comfortable handle.",
         "image": "images/Ceramic Coffee Mug.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Everyday ceramic mug with a comfortable handle.",
+        "detailed_description": "This ceramic mug is sized for everyday tea, coffee, or other hot drinks. A comfortable handle makes it easy to hold at home or at a desk, and its simple design suits daily use.",
+        "highlights": [
+            "Everyday ceramic drinkware",
+            "Comfortable handle",
+            "Suitable for tea, coffee, and other hot drinks"
+        ],
+        "details": "Everyday ceramic drinkware\nComfortable handle\nSuitable for tea, coffee, and other hot drinks"
     },
     {
         "id": 23,
@@ -227,7 +403,15 @@
         "stock": 19,
         "description": "Reusable containers for organised kitchen storage.",
         "image": "images/Glass Storage Set.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Reusable containers for organised kitchen storage.",
+        "detailed_description": "Store leftovers and pantry ingredients in this reusable glass container set. The clear sides make contents easy to identify, while the assorted containers help organize different portions.",
+        "highlights": [
+            "Reusable glass containers",
+            "Assorted sizes for varied portions",
+            "Clear sides make stored food easy to identify"
+        ],
+        "details": "Reusable glass containers\nAssorted sizes for varied portions\nClear sides make stored food easy to identify"
     },
     {
         "id": 24,
@@ -237,7 +421,15 @@
         "stock": 8,
         "description": "Easy-care pan for everyday cooking.",
         "image": "images/Non stick frying pan.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Easy-care pan for everyday cooking.",
+        "detailed_description": "Prepare everyday meals with this easy-care non-stick frying pan. The cooking surface helps food release with less sticking when used and maintained according to the care instructions.",
+        "highlights": [
+            "Non-stick cooking surface",
+            "Useful for everyday frying and sauteing",
+            "Follow care instructions to protect the coating"
+        ],
+        "details": "Non-stick cooking surface\nUseful for everyday frying and sauteing\nFollow care instructions to protect the coating"
     },
     {
         "id": 25,
@@ -247,7 +439,15 @@
         "stock": 9,
         "description": "Soft bedsheet set for a comfortable bedroom.",
         "image": "images/Cotton bed sheet.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Soft bedsheet set for a comfortable bedroom.",
+        "detailed_description": "Refresh a bedroom with this soft cotton bedsheet set. The breathable fabric and coordinated pieces create a comfortable base for your bedding and suit everyday home use.",
+        "highlights": [
+            "Cotton bedding set",
+            "Soft feel for everyday comfort",
+            "Coordinated pieces for a refreshed bedroom"
+        ],
+        "details": "Cotton bedding set\nSoft feel for everyday comfort\nCoordinated pieces for a refreshed bedroom"
     },
     {
         "id": 26,
@@ -257,7 +457,15 @@
         "stock": 13,
         "description": "Warm ambient lighting for your room.",
         "image": "images/Decorative table lamp.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Warm ambient lighting for your room.",
+        "detailed_description": "Add warm ambient light to a living room, bedroom, or reading corner with this decorative table lamp. Its tabletop footprint makes it easy to place on a side table or desk near a suitable outlet.",
+        "highlights": [
+            "Decorative tabletop design",
+            "Creates warm ambient lighting",
+            "Suitable for living rooms and bedrooms"
+        ],
+        "details": "Decorative tabletop design\nCreates warm ambient lighting\nSuitable for living rooms and bedrooms"
     },
     {
         "id": 27,
@@ -267,7 +475,15 @@
         "stock": 16,
         "description": "Lightweight basket for laundry and storage.",
         "image": "images/Laundary basket.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Lightweight basket for laundry and storage.",
+        "detailed_description": "Collect laundry or keep household items together in this lightweight basket. Its roomy shape is easy to move between rooms and also works for general home storage.",
+        "highlights": [
+            "Lightweight for easy carrying",
+            "Room for laundry and household storage",
+            "Useful in bedrooms, bathrooms, or utility areas"
+        ],
+        "details": "Lightweight for easy carrying\nRoom for laundry and household storage\nUseful in bedrooms, bathrooms, or utility areas"
     },
     {
         "id": 28,
@@ -277,7 +493,15 @@
         "stock": 7,
         "description": "Practical knife set for everyday meal preparation.",
         "image": "images/Kitchen knife set.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Practical knife set for everyday meal preparation.",
+        "detailed_description": "Prepare ingredients with this practical kitchen knife set. Multiple knives support common chopping and slicing tasks; use a stable cutting board and store blades safely after cleaning.",
+        "highlights": [
+            "Selection of knives for kitchen preparation",
+            "Useful for common chopping and slicing tasks",
+            "Handle and store blades with care"
+        ],
+        "details": "Selection of knives for kitchen preparation\nUseful for common chopping and slicing tasks\nHandle and store blades with care"
     },
     {
         "id": 29,
@@ -287,17 +511,33 @@
         "stock": 22,
         "description": "Simple cushion covers to refresh your space.",
         "image": "images/Cushion cover set.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Simple cushion covers to refresh your space.",
+        "detailed_description": "Refresh a sofa or bedroom with this coordinated cushion cover set. The covers provide a simple way to change the look of a room while keeping existing cushion inserts in use.",
+        "highlights": [
+            "Coordinated set of cushion covers",
+            "Helps refresh living spaces",
+            "Designed for use with compatible cushion inserts"
+        ],
+        "details": "Coordinated set of cushion covers\nHelps refresh living spaces\nDesigned for use with compatible cushion inserts"
     },
     {
         "id": 30,
         "name": "Aroma Diffuser",
         "category": "Home & Kitchen",
-        "price": 3599,
-        "stock": 5,
+        "price": 3599.0,
+        "stock": 10,
         "description": "Compact diffuser for a calm home atmosphere.",
         "image": "images/Aroma diffusor.png",
-        "featured": false
+        "featured": false,
+        "details": "Compact tabletop diffuser\nFor use with compatible fragrance as directed\nSimple accent for bedrooms or living areas",
+        "short_description": "Compact diffuser for a calm home atmosphere.",
+        "detailed_description": "Create a calmer-feeling room with this compact aroma diffuser. Place it on a stable surface and follow the included instructions for water, compatible fragrance, and cleaning.",
+        "highlights": [
+            "Compact tabletop diffuser",
+            "For use with compatible fragrance as directed",
+            "Simple accent for bedrooms or living areas"
+        ]
     },
     {
         "id": 31,
@@ -307,7 +547,15 @@
         "stock": 24,
         "description": "Lightweight daily moisturiser for skin hydration.",
         "image": "images/Daily Moisturiser.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Lightweight daily moisturiser for skin hydration.",
+        "detailed_description": "Use this lightweight moisturiser as part of a daily skincare routine. Apply to clean skin as directed on the packaging, and review the ingredient list before use if you have sensitivities.",
+        "highlights": [
+            "Lightweight daily moisturiser",
+            "Suitable for a regular skincare routine",
+            "Check ingredients and directions before use"
+        ],
+        "details": "Lightweight daily moisturiser\nSuitable for a regular skincare routine\nCheck ingredients and directions before use"
     },
     {
         "id": 32,
@@ -317,7 +565,15 @@
         "stock": 27,
         "description": "Gentle cleanser for a simple skincare routine.",
         "image": "images/Gentle Face cleanser.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Gentle cleanser for a simple skincare routine.",
+        "detailed_description": "This gentle face cleanser helps make daily washing a simple part of a skincare routine. Use as directed and avoid contact with eyes; discontinue use if irritation occurs.",
+        "highlights": [
+            "For everyday facial cleansing",
+            "Gentle format for a simple routine",
+            "Follow package directions and avoid eye contact"
+        ],
+        "details": "For everyday facial cleansing\nGentle format for a simple routine\nFollow package directions and avoid eye contact"
     },
     {
         "id": 33,
@@ -327,7 +583,15 @@
         "stock": 31,
         "description": "Everyday shampoo for regular hair care.",
         "image": "images/Shampoo 400ml.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Everyday shampoo for regular hair care.",
+        "detailed_description": "This 400ml shampoo is made for regular hair-care routines. Work it through wet hair and rinse thoroughly, following the directions on the bottle.",
+        "highlights": [
+            "400ml bottle",
+            "For regular hair washing",
+            "Follow the label directions for use"
+        ],
+        "details": "400ml bottle\nFor regular hair washing\nFollow the label directions for use"
     },
     {
         "id": 34,
@@ -337,7 +601,15 @@
         "stock": 33,
         "description": "Easy-grip brush for everyday grooming.",
         "image": "images/Hair brush.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Easy-grip brush for everyday grooming.",
+        "detailed_description": "An easy-grip handle makes this brush comfortable to use during everyday grooming. Brush gently and clean the bristles periodically to keep the tool ready for regular use.",
+        "highlights": [
+            "Easy-grip handle",
+            "For everyday hair grooming",
+            "Simple to clean and maintain"
+        ],
+        "details": "Easy-grip handle\nFor everyday hair grooming\nSimple to clean and maintain"
     },
     {
         "id": 35,
@@ -347,7 +619,15 @@
         "stock": 10,
         "description": "A simple self-care set for daily use.",
         "image": "images/Bath and body set.png",
-        "featured": false
+        "featured": false,
+        "short_description": "A simple self-care set for daily use.",
+        "detailed_description": "This bath and body set brings a few everyday self-care essentials together in one convenient bundle. Use each item according to its label and review ingredients before trying a new product.",
+        "highlights": [
+            "Coordinated bath and body products",
+            "Convenient set for daily self-care",
+            "Review individual labels and ingredients before use"
+        ],
+        "details": "Coordinated bath and body products\nConvenient set for daily self-care\nReview individual labels and ingredients before use"
     },
     {
         "id": 36,
@@ -357,7 +637,15 @@
         "stock": 14,
         "description": "Keep beauty essentials neatly arranged.",
         "image": "images/Makeup organiser.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Keep beauty essentials neatly arranged.",
+        "detailed_description": "Arrange cosmetics and personal-care items with this makeup organiser. Separate compartments help keep frequently used products visible and tidy on a dresser or bathroom counter.",
+        "highlights": [
+            "Compartments for beauty essentials",
+            "Keeps a vanity or counter organized",
+            "Helps make daily items easy to find"
+        ],
+        "details": "Compartments for beauty essentials\nKeeps a vanity or counter organized\nHelps make daily items easy to find"
     },
     {
         "id": 37,
@@ -367,7 +655,15 @@
         "stock": 18,
         "description": "Compact pouch for travel-sized essentials.",
         "image": "images/Travel toiletry pouch.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Compact pouch for travel-sized essentials.",
+        "detailed_description": "Pack travel-sized toiletries in this compact pouch to keep them together inside luggage. The zip closure helps contain small items, while its portable size suits short trips and everyday gym bags.",
+        "highlights": [
+            "Compact travel-friendly storage",
+            "Zip closure for toiletries and small essentials",
+            "Useful for trips or gym-bag organization"
+        ],
+        "details": "Compact travel-friendly storage\nZip closure for toiletries and small essentials\nUseful for trips or gym-bag organization"
     },
     {
         "id": 38,
@@ -377,7 +673,15 @@
         "stock": 20,
         "description": "Daily sun protection for outdoor routines.",
         "image": "images/Sunscreen SPF-50.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Daily sun protection for outdoor routines.",
+        "detailed_description": "This SPF 50 sunscreen supports daily sun-protection routines when used as directed. Apply generously and reapply according to the package instructions, especially after swimming, sweating, or towel drying.",
+        "highlights": [
+            "SPF 50 sun protection",
+            "For outdoor and daily routines",
+            "Reapply as directed on the packaging"
+        ],
+        "details": "SPF 50 sun protection\nFor outdoor and daily routines\nReapply as directed on the packaging"
     },
     {
         "id": 39,
@@ -387,7 +691,15 @@
         "stock": 50,
         "description": "Set of notebooks for notes, lists and planning.",
         "image": "images/A5 notebook set.png",
-        "featured": true
+        "featured": true,
+        "short_description": "Set of notebooks for notes, lists and planning.",
+        "detailed_description": "This A5 notebook set gives you a handy place for class notes, lists, and planning. The portable page size slips into many backpacks and work bags for writing on the go.",
+        "highlights": [
+            "A5 portable format",
+            "Multiple notebooks in one set",
+            "For notes, lists, and planning"
+        ],
+        "details": "A5 portable format\nMultiple notebooks in one set\nFor notes, lists, and planning"
     },
     {
         "id": 40,
@@ -397,7 +709,15 @@
         "stock": 60,
         "description": "Smooth-writing pens for school and office.",
         "image": "images/Premium pen pack.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Smooth-writing pens for school and office.",
+        "detailed_description": "Keep a supply of smooth-writing pens for school, work, and home. The pack format is convenient for sharing across a desk or keeping a few reliable pens in different bags.",
+        "highlights": [
+            "Multi-pen pack",
+            "For school, office, and home writing",
+            "Convenient to keep as desk or bag spares"
+        ],
+        "details": "Multi-pen pack\nFor school, office, and home writing\nConvenient to keep as desk or bag spares"
     },
     {
         "id": 41,
@@ -407,7 +727,15 @@
         "stock": 22,
         "description": "Keep stationery and small desk items in order.",
         "image": "images/Desk organiser.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Keep stationery and small desk items in order.",
+        "detailed_description": "Group pens, notes, and small accessories in this desk organiser. Its divided storage helps reduce desk clutter and keeps frequently used supplies within reach.",
+        "highlights": [
+            "Sections for stationery and small items",
+            "Helps keep a workspace tidy",
+            "Keeps frequently used supplies accessible"
+        ],
+        "details": "Sections for stationery and small items\nHelps keep a workspace tidy\nKeeps frequently used supplies accessible"
     },
     {
         "id": 42,
@@ -417,7 +745,15 @@
         "stock": 38,
         "description": "Colourful highlighters for study notes.",
         "image": "images/Pastel Highlighter set.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Colourful highlighters for study notes.",
+        "detailed_description": "Mark key ideas and organize study notes with this pastel highlighter set. The range of colours helps distinguish sections, headings, and reminders across paper documents.",
+        "highlights": [
+            "Set of pastel highlighter colours",
+            "Useful for study notes and documents",
+            "Helps distinguish headings and key points"
+        ],
+        "details": "Set of pastel highlighter colours\nUseful for study notes and documents\nHelps distinguish headings and key points"
     },
     {
         "id": 43,
@@ -427,7 +763,15 @@
         "stock": 29,
         "description": "Plan assignments, goals and weekly tasks.",
         "image": "images/Weekly planner.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Plan assignments, goals and weekly tasks.",
+        "detailed_description": "Map assignments, appointments, and goals across the week with this weekly planner. Its clear layout provides a dedicated place to review upcoming tasks and keep plans visible.",
+        "highlights": [
+            "Weekly planning layout",
+            "Space for tasks, goals, and appointments",
+            "Useful for study, work, and home routines"
+        ],
+        "details": "Weekly planning layout\nSpace for tasks, goals, and appointments\nUseful for study, work, and home routines"
     },
     {
         "id": 44,
@@ -437,7 +781,15 @@
         "stock": 70,
         "description": "Handy sticky notes for reminders and study.",
         "image": "images/Sticky notes pack.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Handy sticky notes for reminders and study.",
+        "detailed_description": "Keep quick reminders visible with this pack of sticky notes. Use them for page markers, short messages, and task lists at a desk, in a planner, or on suitable surfaces.",
+        "highlights": [
+            "Convenient pack for everyday reminders",
+            "For notes, page markers, and short messages",
+            "Useful at home, school, or work"
+        ],
+        "details": "Convenient pack for everyday reminders\nFor notes, page markers, and short messages\nUseful at home, school, or work"
     },
     {
         "id": 45,
@@ -447,7 +799,15 @@
         "stock": 32,
         "description": "Store papers and documents neatly.",
         "image": "images/Document folder set.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Store papers and documents neatly.",
+        "detailed_description": "Sort paperwork and keep loose pages together with this document folder set. The folders are useful for organizing class materials, receipts, and work documents by subject or project.",
+        "highlights": [
+            "Multiple folders in one set",
+            "For papers, receipts, and class materials",
+            "Helps organize documents by project"
+        ],
+        "details": "Multiple folders in one set\nFor papers, receipts, and class materials\nHelps organize documents by project"
     },
     {
         "id": 46,
@@ -457,7 +817,15 @@
         "stock": 12,
         "description": "Practical calculator for school and university work.",
         "image": "images/Scientific calculator.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Practical calculator for school and university work.",
+        "detailed_description": "This scientific calculator supports common school and university calculations. Review the included instructions to learn its functions and confirm it is permitted for your course or exam.",
+        "highlights": [
+            "Scientific calculation functions",
+            "For compatible school and university coursework",
+            "Check course or exam calculator requirements"
+        ],
+        "details": "Scientific calculation functions\nFor compatible school and university coursework\nCheck course or exam calculator requirements"
     },
     {
         "id": 47,
@@ -467,7 +835,15 @@
         "stock": 15,
         "description": "Simple accessory for everyday styling.",
         "image": "images/Minimal Pendant necklace.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Simple accessory for everyday styling.",
+        "detailed_description": "A minimal pendant adds a subtle finishing touch to everyday outfits. Its simple design can be worn on its own or layered with other compatible jewellery.",
+        "highlights": [
+            "Minimal pendant design",
+            "Suitable for everyday styling",
+            "Can be worn alone or layered"
+        ],
+        "details": "Minimal pendant design\nSuitable for everyday styling\nCan be worn alone or layered"
     },
     {
         "id": 48,
@@ -477,7 +853,15 @@
         "stock": 18,
         "description": "Minimal bracelet with a clean finish.",
         "image": "images/Stainless steel bracelet.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Minimal bracelet with a clean finish.",
+        "detailed_description": "This stainless steel bracelet has a clean, minimal finish for everyday styling. Wear it as a simple standalone accessory or pair it with a watch and other jewellery.",
+        "highlights": [
+            "Stainless steel construction",
+            "Clean minimal finish",
+            "Easy to pair with everyday accessories"
+        ],
+        "details": "Stainless steel construction\nClean minimal finish\nEasy to pair with everyday accessories"
     },
     {
         "id": 49,
@@ -487,7 +871,15 @@
         "stock": 25,
         "description": "Protective case for compatible smartphones.",
         "image": "images/Phone case.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Protective case for compatible smartphones.",
+        "detailed_description": "Protect a compatible smartphone from everyday scuffs with this phone case. Check your exact phone model before ordering to ensure the camera, buttons, and ports line up correctly.",
+        "highlights": [
+            "Protective everyday phone case",
+            "Designed for compatible smartphone models",
+            "Confirm device model before purchase"
+        ],
+        "details": "Protective everyday phone case\nDesigned for compatible smartphone models\nConfirm device model before purchase"
     },
     {
         "id": 50,
@@ -497,7 +889,15 @@
         "stock": 14,
         "description": "Padded sleeve to protect your laptop.",
         "image": "images/Laptop sleeve 15-inch.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Padded sleeve to protect your laptop.",
+        "detailed_description": "Carry and protect a compatible 15-inch laptop in this padded sleeve. The slim design fits inside many backpacks and totes, making it useful for commuting, classes, and travel.",
+        "highlights": [
+            "Padded protection for compatible 15-inch laptops",
+            "Slim profile for carrying inside a bag",
+            "Useful for commuting, study, and travel"
+        ],
+        "details": "Padded protection for compatible 15-inch laptops\nSlim profile for carrying inside a bag\nUseful for commuting, study, and travel"
     },
     {
         "id": 51,
@@ -507,7 +907,15 @@
         "stock": 20,
         "description": "Slim holder for essential cards.",
         "image": "images/Compact card holder.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Slim holder for essential cards.",
+        "detailed_description": "Keep essential cards together in this slim card holder. Its compact size fits easily into a pocket or small bag when you want to carry only the basics.",
+        "highlights": [
+            "Slim profile for everyday carry",
+            "Storage for essential cards",
+            "Fits easily into pockets and small bags"
+        ],
+        "details": "Slim profile for everyday carry\nStorage for essential cards\nFits easily into pockets and small bags"
     },
     {
         "id": 52,
@@ -517,7 +925,15 @@
         "stock": 55,
         "description": "Foldable bag for everyday shopping.",
         "image": "images/Reusable shopping bag.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Foldable bag for everyday shopping.",
+        "detailed_description": "Take this reusable shopping bag along for errands and everyday purchases. It folds down for storage between uses and offers a practical alternative to single-use bags where suitable.",
+        "highlights": [
+            "Reusable shopping carryall",
+            "Folds for compact storage",
+            "Useful for groceries and everyday errands"
+        ],
+        "details": "Reusable shopping carryall\nFolds for compact storage\nUseful for groceries and everyday errands"
     },
     {
         "id": 53,
@@ -527,7 +943,15 @@
         "stock": 13,
         "description": "Comfortable mat for stretching and floor exercises.",
         "image": "images/Yoga mat.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Comfortable mat for stretching and floor exercises.",
+        "detailed_description": "Use this comfortable yoga mat for stretching, floor exercises, and home practice. Roll it up after use and store it dry; choose a stable surface for your routine.",
+        "highlights": [
+            "Comfortable exercise surface",
+            "For yoga, stretching, and floor work",
+            "Rolls up for storage between sessions"
+        ],
+        "details": "Comfortable exercise surface\nFor yoga, stretching, and floor work\nRolls up for storage between sessions"
     },
     {
         "id": 54,
@@ -537,7 +961,15 @@
         "stock": 24,
         "description": "Versatile resistance bands for home workouts.",
         "image": "images/Resistance band set.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Versatile resistance bands for home workouts.",
+        "detailed_description": "Vary home workouts with this versatile resistance band set. Bands can support different movement and strength routines; choose resistance carefully and inspect each band before use.",
+        "highlights": [
+            "Multiple bands for varied resistance",
+            "For home exercise and mobility routines",
+            "Check bands for wear before each session"
+        ],
+        "details": "Multiple bands for varied resistance\nFor home exercise and mobility routines\nCheck bands for wear before each session"
     },
     {
         "id": 55,
@@ -547,7 +979,15 @@
         "stock": 29,
         "description": "Lightweight bottle for sports and outdoor use.",
         "image": "images/Sports water bottle.png",
-        "featured": true
+        "featured": true,
+        "short_description": "Lightweight bottle for sports and outdoor use.",
+        "detailed_description": "Carry water to workouts, walks, and outdoor activities in this lightweight sports bottle. Its easy-to-carry shape suits active routines and helps keep a drink close at hand.",
+        "highlights": [
+            "Lightweight sports bottle",
+            "For workouts and outdoor activities",
+            "Reusable hydration companion"
+        ],
+        "details": "Lightweight sports bottle\nFor workouts and outdoor activities\nReusable hydration companion"
     },
     {
         "id": 56,
@@ -557,7 +997,15 @@
         "stock": 19,
         "description": "Adjustable skipping rope for active routines.",
         "image": "images/Skipping rope.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Adjustable skipping rope for active routines.",
+        "detailed_description": "Add a simple cardio option to an active routine with this adjustable skipping rope. Set the rope length to suit your height and use it in a clear space with suitable footwear.",
+        "highlights": [
+            "Adjustable rope length",
+            "For cardio and skipping workouts",
+            "Use in a clear space with suitable footwear"
+        ],
+        "details": "Adjustable rope length\nFor cardio and skipping workouts\nUse in a clear space with suitable footwear"
     },
     {
         "id": 57,
@@ -567,7 +1015,15 @@
         "stock": 11,
         "description": "Roomy backpack for commuting and short trips.",
         "image": "images/Travel backpack.png",
-        "featured": false
+        "featured": false,
+        "short_description": "Roomy backpack for commuting and short trips.",
+        "detailed_description": "Carry commuting essentials or pack for a short trip with this roomy travel backpack. Its practical storage makes it useful for daily travel, classes, and weekend outings.",
+        "highlights": [
+            "Roomy everyday storage",
+            "Suitable for commuting and short trips",
+            "Designed to carry travel essentials"
+        ],
+        "details": "Roomy everyday storage\nSuitable for commuting and short trips\nDesigned to carry travel essentials"
     },
     {
         "id": 58,
@@ -577,6 +1033,176 @@
         "stock": 17,
         "description": "Portable umbrella for unpredictable weather.",
         "image": "images/Compact umbrella.png",
+        "featured": false,
+        "short_description": "Portable umbrella for unpredictable weather.",
+        "detailed_description": "Keep this compact umbrella in a bag for unexpected showers. Its portable design is convenient for commuting and travel; allow it to dry fully before storing.",
+        "highlights": [
+            "Compact portable format",
+            "Useful for commuting and unpredictable weather",
+            "Dry fully before storage"
+        ],
+        "details": "Compact portable format\nUseful for commuting and unpredictable weather\nDry fully before storage"
+    },
+    {
+        "id": 59,
+        "name": "The Lantern Keeper Hardcover",
+        "category": "Books & Media",
+        "price": 1899,
+        "stock": 12,
+        "short_description": "A thoughtful literary novel about family secrets, memory, and finding a way home.",
+        "detailed_description": "When a quiet coastal town prepares to close its old lighthouse, Mara returns to sort through her grandfather's belongings. A bundle of letters reveals a decades-old promise and draws her into the lives of people she thought she knew. This character-driven story explores belonging, forgiveness, and the small choices that shape a life.",
+        "highlights": [
+            "Original contemporary fiction",
+            "Clothbound hardcover with ribbon marker",
+            "Includes a reading-group discussion guide"
+        ],
+        "description": "A thoughtful literary novel about family secrets, memory, and finding a way home.",
+        "details": "Original contemporary fiction\nClothbound hardcover with ribbon marker\nIncludes a reading-group discussion guide",
+        "image": "images/The Lantern Keeper Hardcover.png",
+        "featured": true
+    },
+    {
+        "id": 60,
+        "name": "World Atlas Illustrated Edition",
+        "category": "Books & Media",
+        "price": 3499,
+        "stock": 8,
+        "short_description": "An illustrated reference atlas for curious readers, students, and family trip planning.",
+        "detailed_description": "Explore countries, landscapes, and cultures through a collection of clear maps and richly illustrated regional profiles. The atlas pairs geographic facts with practical context about climate, landmarks, and local traditions. Its large-format pages make it easy to browse at home or use for school projects.",
+        "highlights": [
+            "Full-colour maps and regional illustrations",
+            "Hardcover reference format",
+            "Includes country index and map-reading guide"
+        ],
+        "description": "An illustrated reference atlas for curious readers, students, and family trip planning.",
+        "details": "Full-colour maps and regional illustrations\nHardcover reference format\nIncludes country index and map-reading guide",
+        "image": "images/World Atlas Illustrated Edition.png",
+        "featured": false
+    },
+    {
+        "id": 61,
+        "name": "Coastal Stories Collection",
+        "category": "Books & Media",
+        "price": 2199,
+        "stock": 0,
+        "short_description": "A collection of short fiction set in seaside towns and close-knit communities.",
+        "detailed_description": "This anthology brings together original stories about changing seasons, unexpected friendships, and life beside the water. Each piece stands on its own while sharing a warm, reflective tone. A compact paperback format makes the collection easy to take along on a commute or weekend trip.",
+        "highlights": [
+            "Twelve original short stories",
+            "Paperback edition with sewn binding",
+            "Suitable for book clubs and casual reading"
+        ],
+        "description": "A collection of short fiction set in seaside towns and close-knit communities.",
+        "details": "Twelve original short stories\nPaperback edition with sewn binding\nSuitable for book clubs and casual reading",
+        "image": "images/Coastal Stories Collection.png",
+        "featured": false
+    },
+    {
+        "id": 62,
+        "name": "Wireless Bluetooth Earbuds",
+        "category": "Tech Gadgets",
+        "price": 2999,
+        "stock": 17,
+        "short_description": "Compact true wireless earbuds with a charging case for calls, music, and everyday listening.",
+        "detailed_description": "Pair the earbuds with a compatible phone, tablet, or laptop for wireless listening at home or on the move. The pocket-sized charging case protects the earbuds and provides portable top-ups between uses. Built-in microphones and simple touch controls make it easy to manage calls and playback.",
+        "highlights": [
+            "True wireless Bluetooth connection",
+            "Portable charging case included",
+            "Built-in microphones and touch playback controls"
+        ],
+        "description": "Compact true wireless earbuds with a charging case for calls, music, and everyday listening.",
+        "details": "True wireless Bluetooth connection\nPortable charging case included\nBuilt-in microphones and touch playback controls",
+        "image": "images/Wireless Bluetooth Earbuds.png",
+        "featured": true
+    },
+    {
+        "id": 63,
+        "name": "7-in-1 USB-C Hub",
+        "category": "Tech Gadgets",
+        "price": 6499,
+        "stock": 11,
+        "short_description": "A portable USB-C hub that adds display, card, and USB connections to a laptop.",
+        "detailed_description": "Connect a compatible laptop to extra devices through one compact adapter. The hub combines HDMI output, USB-A ports, SD and microSD readers, and USB-C power pass-through in a durable aluminium housing. It is designed for desk setups and travel, with no separate driver installation required on supported systems.",
+        "highlights": [
+            "Seven connection options in one adapter",
+            "HDMI supports up to 4K at 30 Hz on compatible devices",
+            "USB-C power pass-through up to 100 W"
+        ],
+        "description": "A portable USB-C hub that adds display, card, and USB connections to a laptop.",
+        "details": "Seven connection options in one adapter\nHDMI supports up to 4K at 30 Hz on compatible devices\nUSB-C power pass-through up to 100 W",
+        "image": "images/7-in-1 USB-C Hub.png",
+        "featured": false
+    },
+    {
+        "id": 64,
+        "name": "Smart Wi-Fi Door Lock",
+        "category": "Tech Gadgets",
+        "price": 12999,
+        "stock": 0,
+        "short_description": "An app-connected door lock for convenient access management on compatible doors.",
+        "detailed_description": "Manage a compatible entry door with app-connected locking and status checks. The companion app supports remote control and temporary access sharing, while manual operation remains available at the door. Confirm door thickness, cylinder type, and network requirements before installation.",
+        "highlights": [
+            "App-based lock status and control",
+            "Temporary access sharing through the companion app",
+            "Check door and network compatibility before installation"
+        ],
+        "description": "An app-connected door lock for convenient access management on compatible doors.",
+        "details": "App-based lock status and control\nTemporary access sharing through the companion app\nCheck door and network compatibility before installation",
+        "image": "images/Smart Wi-Fi Door Lock.png",
+        "featured": false
+    },
+    {
+        "id": 65,
+        "name": "Hard-Shell Carry-On Suitcase",
+        "category": "Travel & Luggage",
+        "price": 17999,
+        "stock": 9,
+        "short_description": "A lightweight cabin-size suitcase with spinner wheels and an organized interior.",
+        "detailed_description": "The textured hard shell helps protect packed belongings during short trips, while four spinner wheels make the case easy to guide through busy terminals. Inside, zipped dividers and compression straps keep clothing separated and secure. Check your airline's cabin-bag size limits before travelling, as allowances vary.",
+        "highlights": [
+            "Four 360-degree spinner wheels",
+            "Interior divider and compression straps",
+            "Combination lock and telescoping handle"
+        ],
+        "description": "A lightweight cabin-size suitcase with spinner wheels and an organized interior.",
+        "details": "Four 360-degree spinner wheels\nInterior divider and compression straps\nCombination lock and telescoping handle",
+        "image": "images/Hard Shell Carry On Suitcase.png",
+        "featured": false
+    },
+    {
+        "id": 66,
+        "name": "Travel Backpack 28L",
+        "category": "Travel & Luggage",
+        "price": 6999,
+        "stock": 14,
+        "short_description": "A versatile 28-litre backpack with padded laptop storage for commuting and weekend travel.",
+        "detailed_description": "A wide-opening main compartment makes it easier to pack clothes and travel essentials, while a padded sleeve keeps a laptop separated from other items. The front organizer pocket stores smaller accessories, and the breathable back panel improves comfort during longer walks. Adjustable shoulder straps help provide a secure fit.",
+        "highlights": [
+            "28-litre capacity with padded laptop sleeve",
+            "Multiple organizer pockets",
+            "Padded, adjustable shoulder straps"
+        ],
+        "description": "A versatile 28-litre backpack with padded laptop storage for commuting and weekend travel.",
+        "details": "28-litre capacity with padded laptop sleeve\nMultiple organizer pockets\nPadded, adjustable shoulder straps",
+        "image": "images/Travel Backpack 28L.png",
+        "featured": false
+    },
+    {
+        "id": 67,
+        "name": "Woven Travel Crossbody Bag",
+        "category": "Travel & Luggage",
+        "price": 5499,
+        "stock": 6,
+        "short_description": "A lightweight woven crossbody bag for carrying daily essentials while travelling.",
+        "detailed_description": "Keep a phone, wallet, and small travel essentials close at hand with this compact crossbody bag. The woven exterior gives the bag a distinctive textured finish, while the adjustable strap allows it to be worn comfortably over a coat or shirt. A secure top closure helps keep everyday items in place during a day out.",
+        "highlights": [
+            "Textured woven exterior",
+            "Adjustable crossbody strap",
+            "Compact compartment for travel essentials"
+        ],
+        "description": "A lightweight woven crossbody bag for carrying daily essentials while travelling.",
+        "details": "Textured woven exterior\nAdjustable crossbody strap\nCompact compartment for travel essentials",
+        "image": "images/Woven Travel Crossbody Bag.png",
         "featured": false
     }
 ]
