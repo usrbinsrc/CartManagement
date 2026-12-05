@@ -20,6 +20,7 @@ from modules import ui
 from modules.auth import authenticate, ensure_admin, get_user, register_user
 from modules.common import (ADMIN_NAV, CUSTOMER_NAV, cart_count, cb_logout, go, init_state)
 from modules.products import get_products
+from modules.promotions import announce_welcome_discount, dismiss_discount_announcement
 from modules.storage import read_json
 from modules.ui import esc
 
@@ -39,10 +40,21 @@ if isinstance(active_user, dict) and active_user.get("role") == "admin":
 
 
 # ------------------------------------------------------------------ sign-in screen
+def dismiss_auth_flash():
+    announcement_id = st.session_state.get("flash_discount_announcement_id")
+    username = st.session_state.get("flash_discount_username")
+    if announcement_id and username:
+        dismiss_discount_announcement(username, announcement_id)
+    st.session_state.flash_message = ""
+    st.session_state.flash_discount_announcement_id = None
+    st.session_state.flash_discount_username = None
+
+
 def render_auth():
     if st.session_state.flash_message:
-        st.success(st.session_state.flash_message)
-        st.session_state.flash_message = ""
+        message_col, dismiss_col = st.columns([12, 1], vertical_alignment="center")
+        message_col.success(st.session_state.flash_message)
+        dismiss_col.button("×", key="auth_flash_dismiss", help="Dismiss message", on_click=dismiss_auth_flash)
     _, panel_col, _ = st.columns([1, 2.2, 1])
     with panel_col:
         with ui.card("auth_panel"):
@@ -63,6 +75,9 @@ def render_auth():
                     found = authenticate(username.strip(), password)
                     if found:
                         st.session_state.user = found
+                        st.session_state.flash_message = ""
+                        st.session_state.flash_discount_announcement_id = None
+                        st.session_state.flash_discount_username = None
                         pending = st.session_state.pending_action
                         st.session_state.pending_action = None
                         destinations = ["My Cart", "Wishlist", "Orders", "Account"]
@@ -101,7 +116,14 @@ def render_auth():
                         ok, message = register_user(full_name.strip(), username.strip(), email, phone,
                                                     password, address)
                         if ok:
+                            welcome = announce_welcome_discount(username.strip())
                             st.session_state.flash_message = message
+                            if welcome:
+                                st.session_state.flash_message += (
+                                    f' Use code {welcome["code"]} for {welcome["percent"]}% off your order.'
+                                )
+                            st.session_state.flash_discount_announcement_id = welcome.get("id") if welcome else None
+                            st.session_state.flash_discount_username = username.strip() if welcome else None
                             st.rerun()
                         else:
                             st.error(message)

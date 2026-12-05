@@ -45,7 +45,7 @@
         "discount_amount": 0.0,
         "delivery_fee": 200,
         "total": 1099.0,
-        "status": "Packed"
+        "status": "Delivered"
     },
     {
         "order_id": 3,
@@ -70,5 +70,115 @@
         "delivery_fee": 200,
         "total": 5699.0,
         "status": "Delivered"
+    },
+    {
+        "order_id": 4,
+        "username": "jdoe",
+        "customer_name": "John Doe",
+        "phone": "+92 03137654321",
+        "address": "House 14-B, Street 9, Block 4, Clifton, Karachi, Sindh 75600",
+        "date": "2026-12-05 13:36:20",
+        "items": [
+            {
+                "product_id": 3,
+                "name": "Smart Watch",
+                "quantity": 2,
+                "unit_price": 8999,
+                "line_total": 17998
+            },
+            {
+                "product_id": 12,
+                "name": "Oversized Hoodie",
+                "quantity": 2,
+                "unit_price": 3999,
+                "line_total": 7998
+            },
+            {
+                "product_id": 21,
+                "name": "Insulated Water Bottle",
+                "quantity": 6,
+                "unit_price": 1299,
+                "line_total": 7794
+            }
+        ],
+        "subtotal": 33790.0,
+        "discount_code": "",
+        "discount_percent": 0,
+        "discount_amount": 0.0,
+        "delivery_fee": 200,
+        "total": 33990.0,
+        "status": "Processing"
+    },
+    {
+        "order_id": 5,
+        "username": "jdoe",
+        "customer_name": "John Doe",
+        "phone": "+92 03137654321",
+        "address": "House 14-B, Street 9, Block 4, Clifton, Karachi, Sindh 75600",
+        "date": "2026-12-05 13:40:04",
+        "items": [
+            {
+                "product_id": 62,
+                "name": "Wireless Bluetooth Earbuds",
+                "quantity": 1,
+                "unit_price": 2999,
+                "line_total": 2999
+            }
+        ],
+        "subtotal": 2999.0,
+        "discount_code": "",
+        "discount_percent": 0,
+        "discount_amount": 0.0,
+        "delivery_fee": 200,
+        "total": 3199.0,
+        "status": "Processing"
+    },
+    {
+        "order_id": 6,
+        "username": "jdoe",
+        "customer_name": "John Doe",
+        "phone": "+92 3137654321",
+        "address": "House 14-B, Street 9, Block 4, Clifton, Karachi, Sindh 75600",
+        "date": "2026-12-05 13:43:23",
+        "items": [
+            {
+                "product_id": 60,
+                "name": "World Atlas Illustrated Edition",
+                "quantity": 1,
+                "unit_price": 3499,
+                "line_total": 3499
+            }
+        ],
+        "subtotal": 3499.0,
+        "discount_code": "",
+        "discount_percent": 0,
+        "discount_amount": 0.0,
+        "delivery_fee": 200,
+        "total": 3699.0,
+        "status": "Processing"
+    },
+    {
+        "order_id": 7,
+        "username": "jdoe",
+        "customer_name": "John Doe",
+        "phone": "+92 3137654321",
+        "address": "House 14-B, Street 9, Block 4, Clifton, Karachi, Sindh 75600",
+        "date": "2026-12-05 13:49:47",
+        "items": [
+            {
+                "product_id": 67,
+                "name": "Woven Travel Crossbody Bag",
+                "quantity": 1,
+                "unit_price": 5499,
+                "line_total": 5499
+            }
+        ],
+        "subtotal": 5499.0,
+        "discount_code": "",
+        "discount_percent": 0,
+        "discount_amount": 0.0,
+        "delivery_fee": 200,
+        "total": 5699.0,
+        "status": "Processing"
     }
 ]

@@ -263,10 +263,15 @@ button[kind="pillsActive"] *, button[data-testid="stBaseButton-pillsActive"] * {
 .sum-total span:last-child {
   white-space: nowrap;
 }
-.stApp .success-card { background:var(--hero); color:var(--ink); border-radius:12px; padding:30px 34px; margin-bottom:16px; border:1px solid var(--line); }
-.stApp .success-card h1 { color:var(--ink) !important; margin:0 0 6px !important; }
-.stApp .success-card p { color:var(--muted); margin:0; }
-.check { width:46px; height:46px; border-radius:50%; background:var(--soft); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:14px; color:var(--accent_ink); }
+.stApp .success-card { display:flex; align-items:center; gap:18px; background:var(--hero); color:var(--bg); border-radius:12px; padding:22px 28px; margin-bottom:16px; border:1px solid var(--line); }
+.stApp .success-copy { min-width:0; }
+.stApp .success-card h2 { color:var(--bg) !important; font-size:1.35rem !important; margin:0 0 6px !important; }
+.stApp .success-card p { color:rgba(255,255,255,.82) !important; line-height:1.5; margin:0; }
+.check { flex:0 0 46px; width:46px; height:46px; border-radius:50%; background:var(--soft); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin:0; color:var(--accent_ink); }
+@media (max-width:640px) {
+  .stApp .success-card { align-items:flex-start; gap:14px; padding:18px; }
+  .stApp .success-card p { font-size:.88rem; }
+}
 .empty { text-align:center; padding:38px 10px 14px; }
 .empty .big { font:800 1.25rem 'Plus Jakarta Sans',sans-serif; margin-bottom:4px; color:var(--ink); }
 .empty .small-note { margin-bottom:12px; }

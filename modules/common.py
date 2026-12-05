@@ -183,7 +183,7 @@ def items_table(order):
         "Line total (PKR)": st.column_config.NumberColumn(format="localized")})
 
 
-def order_card(order, prefix, admin=False):
+def order_card(order, prefix, admin=False, footer=None):
     status = order.get("status", "Processing")
     with ui.card(f"{prefix}_order_{order['order_id']}"):
         who = f' · {esc(order.get("username", ""))}' if admin else ""
@@ -191,6 +191,8 @@ def order_card(order, prefix, admin=False):
                     f'<div class="small-note">{esc(order.get("date", ""))}</div></div>'
                     f'<div>{ui.status_pill(status)}<b style="margin-left:14px">{money(order["total"])}</b></div></div>', unsafe_allow_html=True)
         st.markdown(ui.order_tracker(status), unsafe_allow_html=True)
+        if footer:
+            footer(order)
         with st.expander("View items and receipt"):
             if order.get("address"):
                 st.markdown(f'<div class="small-note">DELIVER TO</div><div class="addr-box"><b>{esc(order.get("customer_name", ""))}</b>'

@@ -29,12 +29,23 @@ def rating_map():
     return {pid: (total / count, count) for pid, (total, count) in totals.items()}
 
 
+def has_delivered_purchase(username, product_id, orders):
+    return any(
+        order.get("username") == username
+        and order.get("status") == "Delivered"
+        and any(item.get("product_id") == product_id for item in order.get("items", []))
+        for order in orders
+    )
+
+
 def save_review(product_id, username, display_name, rating, title, comment, verified=False):
+    if not has_delivered_purchase(username, product_id, read_json("orders.json", [])):
+        return False
     reviews = read_json("reviews.json", [])
     record = {
         "product_id": product_id, "username": username, "name": display_name,
         "rating": int(rating), "title": title.strip(), "comment": comment.strip(),
-        "verified": bool(verified), "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "verified": True, "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
     for i, r in enumerate(reviews):
         if r.get("product_id") == product_id and r.get("username") == username:
@@ -43,6 +54,7 @@ def save_review(product_id, username, display_name, rating, title, comment, veri
     else:
         reviews.append(record)
     write_json("reviews.json", reviews)
+    return True
 
 
 def delete_review(product_id, username):

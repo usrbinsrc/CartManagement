@@ -10,8 +10,11 @@ from modules.common import (PAGE_SIZE, SORT_OPTIONS, cart_count, cb_add_to_cart,
                             items_table, notify, order_card, product_by_id, qty_stepper, restock_alerts_for_user)
 from modules.products import (get_products, product_detailed_description, product_highlights,
                               product_short_description)
+from modules.promotions import dismiss_discount_announcement, pending_discount_announcements
 from modules.receipt import create_receipt_pdf
-from modules.reviews import delete_review, has_purchased, product_reviews, rating_map, rating_summary, save_review
+from modules.reviews import (delete_review, has_delivered_purchase, product_reviews, rating_map,
+                             rating_summary, save_review)
+from modules.storage import read_json
 from modules.ui import esc, money
 from modules.auth import (change_password, delete_account, get_user, remove_avatar,
                           save_address, save_avatar, update_profile, valid_phone)
@@ -48,6 +51,19 @@ def cb_clear_search():
     st.session_state.shop_search = ""
 
 
+def wishlist_button(product, key, user):
+    pid = product["id"]
+    saved = pid in st.session_state.wishlist
+    label = "♥" if saved else "♡"
+    help_text = "Remove from wishlist" if saved else "Add to wishlist"
+    if user is None:
+        st.button(label, key=f"{key}_wish_{pid}", help=f"{help_text} (log in required)",
+                  on_click=go, args=("Authentication",))
+    else:
+        st.button(label, key=f"{key}_wish_{pid}", help=help_text,
+                  on_click=cb_toggle_wishlist, args=(pid, product["name"]))
+
+
 def cb_notify_and_wishlist(product, username):
     pid = product["id"]
     if pid not in st.session_state.wishlist:
@@ -68,21 +84,14 @@ def product_card(p, prefix, ratings):
             f'<div class="rating-line">{rating_html}</div>'
             f'<div class="product-price">{money(p["price"])}</div>{ui.stock_label(stock)}'
             f'<div class="product-desc">{esc(product_short_description(p))}</div>', unsafe_allow_html=True)
-        saved = pid in st.session_state.wishlist
         if stock > 0:
             with st.container(key=f"product_actions_{prefix}_{pid}"):
                 details_col, wishlist_col = st.columns([4, 1], vertical_alignment="center")
                 details_col.button("View details", key=f"{prefix}_view_{pid}", width="stretch",
                                    icon=":material/visibility:", on_click=go, args=("Product",),
                                    kwargs={"product_id": pid})
-                if st.session_state.user is None:
-                    wishlist_col.button("♥" if saved else "♡", key=f"{prefix}_wish_{pid}",
-                                        width="stretch", help="Log in to save this item",
-                                        on_click=go, args=("Authentication",))
-                else:
-                    wishlist_col.button("♥" if saved else "♡", key=f"{prefix}_wish_{pid}",
-                                        width="stretch", help="Remove from wishlist" if saved else "Add to wishlist",
-                                        on_click=cb_toggle_wishlist, args=(pid, p["name"]))
+                with wishlist_col:
+                    wishlist_button(p, prefix, st.session_state.user)
 
             qty_key = f"qty_{pid}"
             st.session_state[qty_key] = max(1, min(stock, int(st.session_state.get(qty_key, 1))))
@@ -213,6 +222,9 @@ def page_shop(user, products):
 # ------------------------------------------------------------------ product details & reviews
 def _review_form(user, product, orders):
     pid = product["id"]
+    if not has_delivered_purchase(user["username"], pid, orders):
+        st.info("You can write or update a review after this product has been delivered to you.")
+        return
     mine = next((r for r in product_reviews(pid) if r.get("username") == user["username"]), None)
     st.markdown("#### Write a review" if not mine else "#### Edit your review")
     with st.form(f"review_form_{pid}"):
@@ -226,9 +238,11 @@ def _review_form(user, product, orders):
             st.error("Please write a few words about the product.")
         else:
             display = user.get("full_name") or user["username"]
-            save_review(pid, user["username"], display, rating, title, comment, has_purchased(user["username"], pid, orders))
-            notify("Thanks! Your review has been saved.")
-            st.rerun()
+            if save_review(pid, user["username"], display, rating, title, comment):
+                notify("Thanks! Your review has been saved.")
+                st.rerun()
+            else:
+                st.error("You can review this product after it has been delivered to you.")
     if mine and st.button("Delete my review", key=f"rv_delete_{pid}", icon=":material/delete:"):
         delete_review(pid, user["username"])
         notify("Your review was deleted.", ":material/delete:")
@@ -260,8 +274,69 @@ def _reviews_tab(user, product, orders):
         st.info("Log in or sign up to write or update a product review.")
         st.button("Log in / Sign up", type="primary", key=f"rv_auth_{product['id']}",
                   on_click=go, args=("Authentication",))
+    elif not has_delivered_purchase(user["username"], product["id"], orders):
+        st.info("You can write or update a review after this product has been delivered to you.")
     else:
         _review_form(user, product, orders)
+
+
+@st.dialog("Review your purchase")
+def review_dialog(product_id, product_name):
+    user = st.session_state.user
+    orders = read_json("orders.json", [])
+    if user is None or not has_delivered_purchase(user["username"], product_id, orders):
+        st.info("You can review this product after it has been delivered to you.")
+        return
+    mine = next((review for review in product_reviews(product_id)
+                 if review.get("username") == user["username"]), None)
+    st.markdown(f"**{esc(product_name)}**")
+    with st.form(f"rv_dialog_form_{product_id}"):
+        rating = st.radio("Your rating", [5, 4, 3, 2, 1], index=(5 - int(mine["rating"])) if mine else 0,
+                          horizontal=True, format_func=lambda value: "★" * value + "☆" * (5 - value))
+        title = st.text_input("Headline", value=mine.get("title", "") if mine else "",
+                              max_chars=80, placeholder="Sum it up in a few words")
+        comment = st.text_area("Your review", value=mine.get("comment", "") if mine else "",
+                               max_chars=800, placeholder="What did you like or dislike?")
+        submitted = st.form_submit_button("Update review" if mine else "Submit review", type="primary")
+    if submitted:
+        if not comment.strip():
+            st.error("Please write a few words about the product.")
+            return
+        display = user.get("full_name") or user["username"]
+        if save_review(product_id, user["username"], display, rating, title, comment):
+            notify("Thanks! Your review has been saved.")
+            st.rerun()
+        else:
+            st.error("You can review this product after it has been delivered to you.")
+
+
+def order_review_prompt(order, prefix, products, orders):
+    user = st.session_state.user
+    if user is None:
+        return
+    reviewed = {review.get("product_id") for review in read_json("reviews.json", [])
+                if review.get("username") == user["username"]}
+    seen = set()
+    eligible_items = []
+    for item in order.get("items", []):
+        product_id = item.get("product_id")
+        if product_id in seen:
+            continue
+        seen.add(product_id)
+        if product_by_id(products, product_id) and has_delivered_purchase(user["username"], product_id, orders):
+            eligible_items.append((product_id, item.get("name", "Product")))
+    if not eligible_items:
+        st.caption("Reviews are available after a product has been delivered to you.")
+        return
+    st.markdown('<div class="small-note">REVIEW DELIVERED ITEMS</div>', unsafe_allow_html=True)
+    for product_id, product_name in eligible_items:
+        info, action = st.columns([3, 1.4], vertical_alignment="center")
+        info.markdown(f"**{esc(product_name)}**")
+        done = product_id in reviewed
+        if action.button("Edit review" if done else "Write a review",
+                         key=f"rv_{prefix}_{order['order_id']}_{product_id}",
+                         width="stretch", icon=":material/rate_review:"):
+            review_dialog(product_id, product_name)
 
 
 def page_product(user, products, orders):
@@ -271,7 +346,10 @@ def page_product(user, products, orders):
         go("Shop")
         st.rerun()
     pid, stock = product["id"], int(product.get("stock", 0))
-    st.button("Back to shop", key="pd_back", icon=":material/arrow_back:", on_click=go, args=("Shop",))
+    back_col, wishlist_col = st.columns([8, 1], vertical_alignment="center")
+    back_col.button("Back to shop", key="pd_back", icon=":material/arrow_back:", on_click=go, args=("Shop",))
+    with wishlist_col:
+        wishlist_button(product, "pd", user)
     avg, count, _ = rating_summary(pid)
 
     img_col, info_col = st.columns([1, 1.15], gap="large")
@@ -404,7 +482,7 @@ def _attempt_order(user, cart):
         try:
             normalized_phone = normalize_phone(phone)
             if normalized_phone is None:
-                st.error("Enter a Pakistani mobile number such as 03XXXXXXXXX or +92 3XXXXXXXXX.")
+                st.error("Enter a Pakistani mobile number such as 03XXXXXXXXX or +92 3XXXXXXXXX (with or without the leading 0).")
                 return
             order = place_order(user["username"], cart.copy(), fresh, name, st.session_state.discount_code,
                                 normalized_phone, address)
@@ -445,8 +523,10 @@ def render_summary(user, products, bill, step):
 
 def render_confirmation():
     order = st.session_state.last_order
-    st.markdown(f'<div class="success-card"><div class="check">✓</div><h1>Thank you for your order!</h1>'
-                f'<p>Order #{order["order_id"]} has been placed successfully. We\'ll start preparing it right away.</p></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="success-card"><div class="check">✓</div><div class="success-copy">'
+                f'<h2>Thank you for your order!</h2>'
+                f'<p>Order #{order["order_id"]} is confirmed. We\'ll start preparing it right away.</p>'
+                f'</div></div>', unsafe_allow_html=True)
     m1, m2, m3 = st.columns(3)
     m1.metric("Order number", f"#{order['order_id']}")
     m2.metric("Items", sum(i.get("quantity", 0) for i in order.get("items", [])))
@@ -460,6 +540,9 @@ def render_confirmation():
             st.markdown("#### Delivering to")
             st.markdown(f'<div class="addr-box"><b>{esc(order.get("customer_name", ""))}</b> · {esc(order.get("phone", ""))}<br>'
                         f'{esc(order.get("address", "")).replace(chr(10), "<br>")}</div>', unsafe_allow_html=True)
+        with ui.card("conf_review"):
+            st.markdown("#### Review your delivered items")
+            order_review_prompt(order, "conf", get_products(), read_json("orders.json", []))
     with right:
         with ui.card("conf_receipt"):
             st.markdown("#### Receipt")
@@ -520,7 +603,7 @@ def page_wishlist(user, products):
     product_grid(items, "wishlist")
 
 
-def page_orders(user, orders):
+def page_orders(user, orders, products):
     ui.page_header("Your orders", "Track your purchases and download receipts.")
     mine = [o for o in orders if o.get("username") == user["username"]]
     if not mine:
@@ -535,7 +618,8 @@ def page_orders(user, orders):
     c.metric("Items purchased", sum(i.get("quantity", 0) for o in mine for i in o.get("items", [])))
     st.write("")
     for order in reversed(mine):
-        order_card(order, "cust")
+        order_card(order, "cust", footer=lambda current_order: order_review_prompt(
+            current_order, "hist", products, orders))
 
 
 def page_account(user, orders):
@@ -623,6 +707,13 @@ def page_account(user, orders):
 
 def render(page, user, products, orders):
     if user is not None:
+        for announcement in pending_discount_announcements(user["username"]):
+            message_col, dismiss_col = st.columns([12, 1], vertical_alignment="center")
+            message_col.info(f'Use discount code {announcement["code"]} for {announcement["percent"]}% off your order.')
+            dismiss_col.button("×", key=f'dismiss_discount_{announcement["id"]}',
+                               help="Dismiss promotion", on_click=dismiss_discount_announcement,
+                               args=(user["username"], announcement["id"]))
+
         alerts = restock_alerts_for_user(user["username"])
         if alerts:
             names = list(dict.fromkeys(request.get("product_name") or "An item" for request in alerts))
@@ -642,6 +733,6 @@ def render(page, user, products, orders):
     elif page == "Wishlist":
         page_wishlist(user, products)
     elif page == "Orders":
-        page_orders(user, orders)
+        page_orders(user, orders, products)
     elif page == "Account":
         page_account(user, orders)

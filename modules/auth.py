@@ -31,7 +31,15 @@ def normalize_phone(phone):
     value = str(phone or "").strip()
     compact = re.sub(r"[\s\-()]", "", value)
     if re.fullmatch(r"03\d{9}", compact):
-        return "+92 " + compact
+        return "+92 " + compact[1:]
+    if re.fullmatch(r"\+9203\d{9}", compact):
+        return "+92 " + compact[4:]
+    if re.fullmatch(r"00923\d{9}", compact):
+        return "+92 " + compact[4:]
+    if re.fullmatch(r"009203\d{9}", compact):
+        return "+92 " + compact[5:]
+    if re.fullmatch(r"9203\d{9}", compact):
+        return "+92 " + compact[3:]
     if re.fullmatch(r"\+923\d{9}", compact):
         return "+92 " + compact[3:]
     if re.fullmatch(r"923\d{9}", compact):
@@ -76,7 +84,7 @@ def register_user(full_name, username, email, phone, password, address=""):
         return False, "Please enter a valid email address."
     normalized_phone = normalize_phone(phone)
     if normalized_phone is None:
-        return False, "Enter a Pakistani mobile number such as 03XXXXXXXXX or +92 3XXXXXXXXX."
+        return False, "Enter a Pakistani mobile number such as 03XXXXXXXXX or +92 3XXXXXXXXX (with or without the leading 0)."
     users = read_json("users.json", [])
     if any(u.get("username", "").lower() == username.lower() for u in users):
         return False, "That username is already taken. Please choose another."
@@ -115,7 +123,7 @@ def update_profile(username, full_name, email, phone, address):
         return False, "Please enter a valid email address."
     normalized_phone = normalize_phone(phone)
     if normalized_phone is None:
-        return False, "Enter a Pakistani mobile number such as 03XXXXXXXXX or +92 3XXXXXXXXX."
+        return False, "Enter a Pakistani mobile number such as 03XXXXXXXXX or +92 3XXXXXXXXX (with or without the leading 0)."
     users = read_json("users.json", [])
     for other in users:
         if other.get("username", "").lower() != username.lower() and \

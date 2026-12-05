@@ -10,6 +10,7 @@ from modules.common import (ORDER_STATUSES, category_options, mark_restock_reque
                             order_card)
 from modules.products import (get_products, next_product_id, product_detailed_description,
                               product_highlights, product_short_description, save_products)
+from modules.promotions import announce_discount_to_customers
 from modules.reports import orders_dataframe, sales_by_day_chart, top_products_chart
 from modules.reviews import delete_review
 from modules.storage import read_json, write_json
@@ -241,7 +242,8 @@ def page_discounts(discounts):
                 else:
                     discounts.append({"code": code, "percent": int(percent), "active": True})
                     write_json("discounts.json", discounts)
-                    notify("Discount code created.")
+                    recipients = announce_discount_to_customers(code, percent)
+                    notify(f"Discount code created. {len(recipients)} customer account(s) notified.")
                     st.rerun()
 
 
