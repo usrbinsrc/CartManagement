@@ -6,5 +6,19 @@
         "requested_at": "2026-12-02 06:31:18",
         "status": "Seen",
         "notified_at": "2026-12-02 06:49:23"
+    },
+    {
+        "product_id": 61,
+        "product_name": "Coastal Stories Collection",
+        "username": "jdoe",
+        "requested_at": "2026-12-06 14:32:20",
+        "status": "Waiting"
+    },
+    {
+        "product_id": 64,
+        "product_name": "Smart Wi-Fi Door Lock",
+        "username": "jdoe",
+        "requested_at": "2026-12-06 14:32:38",
+        "status": "Waiting"
     }
 ]

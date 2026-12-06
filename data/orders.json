@@ -180,5 +180,36 @@
         "delivery_fee": 200,
         "total": 5699.0,
         "status": "Processing"
+    },
+    {
+        "order_id": 8,
+        "username": "jdoe",
+        "customer_name": "John Doe",
+        "phone": "+92 3137654321",
+        "address": "House 14-B, Street 9, Block 4, Clifton, Karachi, Sindh 75600",
+        "date": "2026-12-06 14:38:15",
+        "items": [
+            {
+                "product_id": 47,
+                "name": "Minimal Pendant Necklace",
+                "quantity": 1,
+                "unit_price": 1499,
+                "line_total": 1499
+            },
+            {
+                "product_id": 48,
+                "name": "Stainless Steel Bracelet",
+                "quantity": 1,
+                "unit_price": 1199,
+                "line_total": 1199
+            }
+        ],
+        "subtotal": 2698.0,
+        "discount_code": "SAVE15",
+        "discount_percent": 15.0,
+        "discount_amount": 404.7,
+        "delivery_fee": 200,
+        "total": 2493.3,
+        "status": "Processing"
     }
 ]
